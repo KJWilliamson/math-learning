@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Math Learning with Tally the Owl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef4f1; --card:#ffffff; --ink:#16324a; --muted:#476273;
+  --green:#14665a; --green-dark:#0d4f45; --green-soft:#d9eee6;
+  --amber:#d9821e; --amber-soft:#fcebd4; --sky:#dcecf8; --sky-deep:#2f6da3;
+  --sage:#e6efe2; --lilac:#e9e4f6; --line:#c3d5d8; --good:#177245; --good-bg:#e2f3e7;
+  --bad:#b3372e; --bad-bg:#fde9e6; --shadow:0 10px 30px rgba(22,50,74,.10);
+  --radius:18px; --grid:rgba(47,109,163,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d1f26; --card:#16303c; --ink:#edf6f4; --muted:#b3c9cc;
+    --green:#45c2ab; --green-dark:#8fe0cd; --green-soft:#143b36;
+    --amber:#f2ab55; --amber-soft:#453117; --sky:#1d3a55; --sky-deep:#8fc3ec;
+    --sage:#22382a; --lilac:#2d2a4d; --line:#2b4a52; --good:#7ce2a8; --good-bg:#173a28;
+    --bad:#ffa79d; --bad-bg:#472622; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --grid:rgba(143,195,236,.10);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  font-family:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:17px; line-height:1.55;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+h1,h2,h3{font-family:Lora, Georgia, serif; line-height:1.15; margin:0}
+p{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 18px 64px}
+
+.hero{display:grid; grid-template-columns:1.25fr .75fr; gap:28px; align-items:center; padding:38px 0 10px}
+.eyebrow{display:inline-block; background:var(--green-soft); color:var(--green-dark); font-weight:700;
+  padding:5px 12px; border-radius:999px; font-size:.85rem; letter-spacing:.02em}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem); margin:14px 0 12px; max-width:15ch}
+.hero h1 .mark{color:var(--amber)}
+.hero .lede{font-size:1.13rem; color:var(--muted); max-width:56ch}
+.hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.btn{border:0; border-radius:999px; padding:12px 20px; min-height:48px; font-weight:700;
+  background:var(--green); color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+@media (prefers-color-scheme: dark){ .btn{color:#06231f} }
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{background:var(--card); color:var(--ink); border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--green)}
+.hero-note{margin-top:14px; color:var(--muted); font-size:.95rem}
+
+.owl-stage{position:relative; text-align:center}
+.owl-card{background:var(--card); border:2px solid var(--line); border-radius:28px; box-shadow:var(--shadow);
+  padding:18px 18px 8px; position:relative}
+.speech{background:var(--sky); border-radius:16px; padding:12px 14px; font-size:1rem; text-align:left;
+  position:relative; margin-bottom:6px; min-height:74px}
+.speech::after{content:""; position:absolute; left:50%; bottom:-10px; transform:translateX(-50%);
+  border:10px solid transparent; border-top-color:var(--sky); border-bottom:0}
+.speech b{color:var(--sky-deep)}
+.owl-btn{background:none;border:0;padding:4px;border-radius:24px; min-height:44px}
+.owl-svg{width:min(250px,62vw); height:auto; display:block; margin:0 auto}
+.owl-bob{animation:bob 3.6s ease-in-out infinite; transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.eye{transform-origin:center; transform-box:fill-box; animation:blink 5.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.wing-wave{transform-origin:12% 30%; transform-box:fill-box; animation:wave 3.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(9deg)}}
+.owl-name{font-family:Lora,Georgia,serif; font-weight:700; font-size:1.15rem; padding:4px 0 10px}
+.owl-name span{color:var(--muted); font-family:inherit; font-weight:400; font-size:.92rem; display:block}
+
+.progress-strip{margin:26px 0 6px; background:var(--card); border:2px solid var(--line);
+  border-radius:var(--radius); padding:16px 18px; display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center}
+.progress-strip .big{font-family:Lora,Georgia,serif; font-size:1.6rem; font-weight:700; white-space:nowrap}
+.bar{height:14px; background:var(--green-soft); border-radius:999px; overflow:hidden}
+.bar > div{height:100%; width:0; background:var(--green); border-radius:999px; transition:width .5s ease}
+.progress-strip small{color:var(--muted); display:block}
+
+section{margin-top:44px}
+.section-head{max-width:70ch; margin-bottom:18px}
+.section-head h2{font-size:clamp(1.55rem,3.4vw,2.15rem); margin-bottom:8px}
+.section-head p{color:var(--muted)}
+
+.marks{display:flex; flex-wrap:wrap; gap:10px}
+.mark-btn{min-width:56px; min-height:56px; padding:8px 10px; border-radius:14px; border:2px solid var(--line);
+  background:var(--card); color:var(--ink); font-family:Lora,Georgia,serif; font-size:1.5rem; font-weight:700; line-height:1}
+.mark-btn small{display:block; font-family:"Atkinson Hyperlegible",sans-serif; font-size:.68rem; font-weight:700;
+  color:var(--muted); margin-top:4px; letter-spacing:.03em}
+.mark-btn[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff}
+.mark-btn[aria-pressed="true"] small{color:#d9eee6}
+@media (prefers-color-scheme: dark){ .mark-btn[aria-pressed="true"]{color:#06231f} .mark-btn[aria-pressed="true"] small{color:#0d4f45} }
+.mark-detail{margin-top:14px; background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow)}
+.mark-detail h3{font-size:1.35rem; margin-bottom:6px}
+.mark-detail .rule{color:var(--muted); max-width:72ch}
+.example{background:var(--sage); border-radius:12px; padding:12px 16px; margin-top:12px; font-size:1.02rem}
+.example .lbl{font-weight:700; color:var(--green-dark); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:2px}
+.example.no{background:var(--amber-soft)}
+.example.no .lbl{color:var(--amber)}
+
+.controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px}
+.search{flex:1 1 240px; display:flex; align-items:center; gap:8px; background:var(--card);
+  border:2px solid var(--line); border-radius:999px; padding:4px 16px; min-height:50px}
+.search input{border:0; background:none; color:var(--ink); width:100%; min-height:40px; outline:none}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px;
+  padding:9px 15px; min-height:44px; font-weight:700; font-size:.93rem}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.trail-group{margin-top:26px}
+.trail-group > h3{font-size:1.25rem; margin-bottom:4px}
+.trail-group > p{color:var(--muted); margin-bottom:12px; max-width:72ch}
+.lesson-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px}
+.lesson-card{text-align:left; background:var(--card); border:2px solid var(--line); border-radius:var(--radius);
+  padding:18px; color:var(--ink); display:flex; flex-direction:column; gap:8px; min-height:150px; position:relative}
+.lesson-card:hover{border-color:var(--green)}
+.lesson-card .num{font-size:.8rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--green-dark)}
+.lesson-card .ttl{font-family:Lora,Georgia,serif; font-size:1.22rem; font-weight:700; line-height:1.25}
+.lesson-card .desc{color:var(--muted); font-size:.95rem; flex:1}
+.lesson-card .meta{display:flex; justify-content:space-between; align-items:center; font-size:.87rem; color:var(--muted)}
+.lesson-card .done-badge{display:none; background:var(--good-bg); color:var(--good); font-weight:700;
+  padding:3px 10px; border-radius:999px; font-size:.8rem}
+.lesson-card.done .done-badge{display:inline-block}
+.lesson-card.done{border-color:var(--good)}
+.empty-note{background:var(--card); border:2px dashed var(--line); border-radius:var(--radius); padding:22px; color:var(--muted)}
+
+.reader{margin-top:44px; background:var(--card); border:2px solid var(--line); border-radius:26px;
+  box-shadow:var(--shadow); padding:clamp(20px,4vw,40px); scroll-margin-top:16px}
+.reader .kicker{font-size:.82rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--green-dark)}
+.reader h2{font-size:clamp(1.7rem,4vw,2.5rem); margin:8px 0 10px}
+.reader .intro{font-size:1.08rem; color:var(--muted); max-width:72ch}
+.learn-block{margin-top:26px; max-width:76ch}
+.learn-block h3{font-size:1.22rem; margin-bottom:6px}
+.learn-block p{color:var(--ink)}
+.learn-block p + p{margin-top:8px}
+.tip{display:flex; gap:14px; align-items:flex-start; background:var(--lilac); border-radius:16px;
+  padding:16px 18px; margin-top:28px; max-width:76ch}
+.tip .mini-owl{flex:0 0 54px}
+.tip b{display:block; margin-bottom:2px}
+.quiz{margin-top:32px; border-top:2px dashed var(--line); padding-top:24px}
+.quiz h3{font-size:1.3rem; margin-bottom:4px}
+.quiz .sub{color:var(--muted); margin-bottom:16px}
+.q{margin-bottom:22px; max-width:76ch}
+.q .qtext{font-weight:700; margin-bottom:10px}
+.q .opts{display:grid; gap:9px}
+.opt{text-align:left; background:var(--paper); border:2px solid var(--line); color:var(--ink);
+  border-radius:13px; padding:12px 16px; min-height:48px}
+.opt:hover{border-color:var(--green)}
+.opt.right{background:var(--good-bg); border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg); border-color:var(--bad)}
+.q .why{display:none; margin-top:10px; border-radius:12px; padding:12px 16px}
+.q .why.show{display:block}
+.q .why.ok{background:var(--good-bg)}
+.q .why.no{background:var(--bad-bg)}
+.reader-nav{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; border-top:2px dashed var(--line); padding-top:22px}
+.reader-nav .spacer{flex:1}
+
+.arena{background:var(--ink); color:var(--paper); border-radius:26px; padding:clamp(20px,4vw,38px); margin-top:44px}
+.arena h2{color:var(--paper); font-size:clamp(1.55rem,3.4vw,2.15rem); margin-bottom:8px}
+.arena p{color:color-mix(in srgb, var(--paper) 84%, transparent); max-width:70ch}
+.arena .btn{background:var(--amber); color:#2a1802; margin-top:18px}
+.arena .btn:hover{filter:brightness(1.08)}
+.arena select{min-height:48px; border-radius:999px; padding:10px 16px; border:2px solid color-mix(in srgb, var(--paper) 40%, transparent);
+  background:transparent; color:var(--paper); font-weight:700; margin-top:18px; max-width:100%}
+.arena select option{color:#16324a}
+.arena-controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.arena .q .opt{background:color-mix(in srgb, var(--paper) 10%, transparent); border-color:color-mix(in srgb, var(--paper) 35%, transparent); color:var(--paper)}
+.arena .q .opt.right{background:var(--good-bg); color:#123524; border-color:var(--good)}
+.arena .q .opt.wrong{background:var(--bad-bg); color:#4d1712; border-color:var(--bad)}
+.arena .q .why{color:#16324a}
+.arena-score{font-family:Lora,Georgia,serif; font-size:1.3rem; font-weight:700; margin-top:8px}
+
+.gym{margin-top:26px; border-top:2px dashed color-mix(in srgb, var(--paper) 35%, transparent); padding-top:22px}
+.gym h3{color:var(--paper); font-size:1.3rem; margin-bottom:6px}
+.gym .chips{margin-top:14px}
+.gym .chip{background:transparent; color:var(--paper); border-color:color-mix(in srgb, var(--paper) 40%, transparent)}
+.gym .chip[aria-pressed="true"]{background:var(--paper); color:var(--ink); border-color:var(--paper)}
+.gym-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
+.gym-q{font-family:Lora,Georgia,serif; font-size:clamp(1.6rem,5vw,2.2rem); font-weight:700; color:var(--paper)}
+.gym input{min-height:52px; width:150px; border-radius:13px; border:2px solid color-mix(in srgb, var(--paper) 40%, transparent);
+  background:color-mix(in srgb, var(--paper) 10%, transparent); color:var(--paper); padding:10px 14px; font-size:1.2rem; font-weight:700}
+.gym .btn{margin-top:0}
+.gym-feedback{margin-top:14px; min-height:1.6em; font-weight:700}
+
+.cheat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+.cheat{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:18px}
+.cheat h3{font-size:1.12rem; margin-bottom:8px}
+.cheat ul{margin:0; padding-left:20px; color:var(--muted)}
+.cheat li{margin:5px 0}
+.cheat li b{color:var(--ink)}
+.glossary{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
+.gloss{background:var(--card); border:2px solid var(--line); border-radius:14px; padding:14px 16px}
+.gloss dt{font-family:Lora,Georgia,serif; font-weight:700; font-size:1.05rem}
+.gloss dd{margin:4px 0 0; color:var(--muted); font-size:.95rem}
+footer{margin-top:52px; text-align:center; color:var(--muted); max-width:62ch; margin-left:auto; margin-right:auto}
+footer .foot-owl{width:84px; margin:0 auto 8px; display:block}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr; padding-top:24px}
+  .owl-svg{width:min(190px,55vw)}
+  .progress-strip{grid-template-columns:1fr; gap:10px}
+  body{font-size:16.5px}
+}
+@media print{
+  body{background:#fff}
+  .hero-actions,.controls,.arena,.reader-nav,.owl-btn{display:none!important}
+  .reader,.mark-detail,.cheat,.gloss{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Maths, at your own pace — first sums to college maths</span>
+      <h1>Numbers make sense when you see the <span class="mark">pattern.</span></h1>
+      <p class="lede">One quiet path through all of it: arithmetic, fractions, algebra, geometry, trigonometry, and calculus — then on into multivariable calculus, linear algebra, differential equations, and college statistics. Start at the beginning or jump straight to the topic that keeps tripping you up. Nobody is timing you, and there is no test at the end.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#library">Start learning</a>
+        <a class="btn ghost" href="#symbols">Symbols at a glance</a>
+        <a class="btn ghost" href="#arena">Practice arena</a>
+      </div>
+      <p class="hero-note">Built for a rusty grown-up <em>and</em> a curious young mathematician — same path, walk it as fast or as slowly as you like.</p>
+    </div>
+
+    <div class="owl-stage">
+      <div class="owl-card">
+        <div class="speech" id="speech" aria-live="polite"><b>Tally says:</b> <span id="speech-text">Right then, hello. I’m Tally — Page’s brother, if you know him. Tap me any time for a tip, then pick a lesson below and we shall sort it out together.</span></div>
+        <button class="owl-btn" id="owl-btn" type="button" aria-label="Tap Tally the owl for a maths tip">
+          <svg class="owl-svg" viewBox="0 0 240 262" role="img" aria-label="Tally, a wise slate-blue owl wearing round glasses, a graduation cap, and a green bow tie, holding a ruler">
+            <g class="owl-bob">
+              <path d="M52 66 L38 26 L78 44 Z" fill="#3d5a76"/>
+              <path d="M188 66 L202 26 L162 44 Z" fill="#3d5a76"/>
+              <ellipse cx="120" cy="146" rx="82" ry="96" fill="#5b7f9e"/>
+              <path d="M52 96 q14 10 28 2 M160 98 q14 8 28 -2" stroke="#3d5a76" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+              <ellipse cx="120" cy="176" rx="50" ry="58" fill="#eef3f6"/>
+              <path d="M92 158 q10 10 20 0 q10 10 20 0 q10 10 20 0" fill="none" stroke="#b9cdd9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M92 184 q10 10 20 0 q10 10 20 0 q10 10 20 0" fill="none" stroke="#b9cdd9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M98 210 q9 9 18 0 q9 9 18 0" fill="none" stroke="#b9cdd9" stroke-width="4" stroke-linecap="round"/>
+              <g class="wing-wave">
+                <path d="M44 136 q-20 -34 -6 -58 q24 16 26 52 Z" fill="#3d5a76"/>
+                <g transform="rotate(-24 36 70)">
+                  <rect x="28" y="18" width="15" height="58" rx="3" fill="#e8b34b"/>
+                  <path d="M28 28 h7 M28 40 h7 M28 52 h7 M28 64 h7" stroke="#8a5a12" stroke-width="2.4"/>
+                </g>
+              </g>
+              <path d="M196 136 q16 44 -14 70 q-14 -34 -6 -72 Z" fill="#3d5a76"/>
+              <circle cx="88" cy="100" r="34" fill="#f4f8fa"/>
+              <circle cx="152" cy="100" r="34" fill="#f4f8fa"/>
+              <g class="eye"><circle cx="88" cy="100" r="13" fill="#1d2c3a"/><circle cx="93" cy="95" r="4.5" fill="#fff"/></g>
+              <g class="eye"><circle cx="152" cy="100" r="13" fill="#1d2c3a"/><circle cx="157" cy="95" r="4.5" fill="#fff"/></g>
+              <path d="M64 76 q10 -7 22 -4 M154 72 q12 -3 22 4" stroke="#33506b" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="88" cy="100" r="30" fill="none" stroke="#16324a" stroke-width="5"/>
+              <circle cx="152" cy="100" r="30" fill="none" stroke="#16324a" stroke-width="5"/>
+              <path d="M118 100 h4 M58 94 L42 86 M182 94 L198 86" stroke="#16324a" stroke-width="5" stroke-linecap="round"/>
+              <path d="M108 124 Q120 116 132 124 Q126 140 120 142 Q114 140 108 124 Z" fill="#d9821e"/>
+              <circle cx="58" cy="130" r="9" fill="#e8a08e" opacity=".7"/>
+              <circle cx="182" cy="130" r="9" fill="#e8a08e" opacity=".7"/>
+              <path d="M120 156 L92 142 L92 170 Z M120 156 L148 142 L148 170 Z" fill="#14665a"/>
+              <circle cx="120" cy="156" r="8" fill="#0d4f45"/>
+              <path d="M88 244 q-4 8 -12 8 M92 246 q0 8 -6 10 M96 246 q4 7 0 11" stroke="#c97416" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M144 246 q-4 7 0 11 M148 246 q0 8 6 10 M152 244 q4 8 12 8" stroke="#c97416" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g transform="rotate(8 120 48)">
+                <path d="M120 12 L198 44 L120 76 L42 44 Z" fill="#16324a"/>
+                <path d="M88 58 L88 86 Q120 102 152 86 L152 58 L120 74 Z" fill="#24425e"/>
+                <path d="M42 44 L42 84" stroke="#d9821e" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="42" cy="91" r="8" fill="#d9821e"/>
+              </g>
+            </g>
+          </svg>
+        </button>
+        <div class="owl-name">Tally the Owl <span>your maths guide — tap him for a tip</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-strip" aria-live="polite">
+    <div class="big"><span id="done-count">0</span> of <span id="total-count">0</span></div>
+    <div>
+      <div class="bar" role="progressbar" aria-label="Lessons finished this visit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div>
+      <small>lessons finished this visit — finish a lesson’s questions to check it off</small>
+    </div>
+    <button class="btn ghost" id="next-lesson-btn" type="button">Next lesson →</button>
+  </div>
+
+  <section id="symbols">
+    <div class="section-head">
+      <h2>Symbols at a glance</h2>
+      <p>Maths is a language, and these are its most useful words. Tap one to see what it means and where you will meet it. This is the fast refresher — the full lessons are below.</p>
+    </div>
+    <div class="marks" id="marks" role="group" aria-label="Maths symbols"></div>
+    <div class="mark-detail" id="mark-detail" aria-live="polite"></div>
+  </section>
+
+  <section id="library">
+    <div class="section-head">
+      <h2>The lesson path</h2>
+      <p>Twelve trails, in the order that makes each next one easier — from first sums through calculus and on into college maths. There are no grades here and no scoreboard — just the next thing, whenever you are ready for it. Search for a topic, or filter by trail.</p>
+    </div>
+    <div class="controls">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search lessons — try “fractions”, “matrix”, or “Bayes”" aria-label="Search lessons">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by trail"></div>
+    </div>
+    <div id="library-list"></div>
+  </section>
+
+  <article class="reader" id="reader" aria-live="polite"></article>
+
+  <section class="arena" id="arena">
+    <h2>Practice arena</h2>
+    <p>Ten questions pulled from the trail you choose — or the whole path, if you fancy a wander. Instant answers, explanations included, and you can run it as many times as you like. Wrong answers are just information.</p>
+    <div id="arena-body">
+      <div class="arena-controls">
+        <select id="arena-trail" aria-label="Choose which trail to practise"></select>
+        <button class="btn" id="arena-start" type="button">Start a round of 10</button>
+      </div>
+    </div>
+    <div class="gym" id="gym">
+      <h3>The number gym</h3>
+      <p>Quick sums, generated fresh each time. Pick an operation and a flavour, work it out in your head or on paper, and check. No clock, no streaks, no fuss.</p>
+      <div class="chips" id="gym-ops" role="group" aria-label="Choose an operation"></div>
+      <div class="chips" id="gym-levels" role="group" aria-label="Choose a difficulty flavour"></div>
+      <div class="gym-row">
+        <span class="gym-q" id="gym-q">—</span>
+        <input id="gym-input" type="text" inputmode="decimal" aria-label="Your answer" placeholder="Answer">
+        <button class="btn" id="gym-check" type="button">Check</button>
+        <button class="btn ghost" id="gym-new" type="button">New sum</button>
+      </div>
+      <p class="gym-feedback" id="gym-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="cheat">
+    <div class="section-head">
+      <h2>Cheat sheets</h2>
+      <p>The formulas you will reach for most, on cards you can scan in seconds. Keep this page open while you work.</p>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat"><h3>Order of operations</h3><ul>
+        <li><b>1.</b> Parentheses (brackets) first</li>
+        <li><b>2.</b> Exponents (powers and roots)</li>
+        <li><b>3.</b> Multiply and divide, left to right</li>
+        <li><b>4.</b> Add and subtract, left to right</li>
+        <li>2 + 3 × 4 = 2 + 12 = <b>14</b>, not 20</li>
+      </ul></div>
+      <div class="cheat"><h3>Fraction rules</h3><ul>
+        <li><b>Add/subtract:</b> common denominator first</li>
+        <li><b>Multiply:</b> tops × tops, bottoms × bottoms</li>
+        <li><b>Divide:</b> flip the second fraction, then multiply</li>
+        <li><b>Simplify:</b> divide top and bottom by the same number</li>
+        <li>¾ ÷ ⅜ = ¾ × 8/3 = <b>2</b></li>
+      </ul></div>
+      <div class="cheat"><h3>Percents</h3><ul>
+        <li><b>10%</b> = move the decimal one place left</li>
+        <li><b>25%</b> = divide by 4 · <b>50%</b> = halve it</li>
+        <li><b>1%</b> = divide by 100, then multiply up</li>
+        <li>Percent change = change ÷ starting amount × 100</li>
+        <li>15% of 80 = 8 + 4 = <b>12</b></li>
+      </ul></div>
+      <div class="cheat"><h3>Algebra moves</h3><ul>
+        <li>Whatever you do to one side, do to the other</li>
+        <li><b>Undo</b> in reverse: add/subtract, then multiply/divide</li>
+        <li>Flip the inequality sign when multiplying or dividing by a negative</li>
+        <li>Check by putting your answer back in</li>
+        <li>3x + 5 = 20 → 3x = 15 → <b>x = 5</b></li>
+      </ul></div>
+      <div class="cheat"><h3>Geometry formulas</h3><ul>
+        <li><b>Rectangle:</b> area = length × width</li>
+        <li><b>Triangle:</b> area = ½ × base × height</li>
+        <li><b>Circle:</b> area = πr² · circumference = 2πr</li>
+        <li><b>Pythagoras:</b> a² + b² = c² (right triangles)</li>
+        <li><b>Box:</b> volume = length × width × height</li>
+      </ul></div>
+      <div class="cheat"><h3>Straight lines</h3><ul>
+        <li><b>y = mx + b</b></li>
+        <li><b>m</b> = slope = rise ÷ run</li>
+        <li><b>b</b> = where the line crosses the y-axis</li>
+        <li>Parallel lines have the same slope</li>
+        <li>Perpendicular slopes multiply to −1</li>
+      </ul></div>
+      <div class="cheat"><h3>Trigonometry</h3><ul>
+        <li><b>sin</b> = opposite ÷ hypotenuse</li>
+        <li><b>cos</b> = adjacent ÷ hypotenuse</li>
+        <li><b>tan</b> = opposite ÷ adjacent</li>
+        <li>sin²θ + cos²θ = <b>1</b></li>
+        <li>sin 30° = ½ · cos 60° = ½ · tan 45° = 1</li>
+      </ul></div>
+      <div class="cheat"><h3>Calculus essentials</h3><ul>
+        <li>d/dx (xⁿ) = <b>n·xⁿ⁻¹</b></li>
+        <li>d/dx (sin x) = cos x · d/dx (cos x) = −sin x</li>
+        <li>d/dx (eˣ) = eˣ · d/dx (ln x) = 1/x</li>
+        <li>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</li>
+        <li>∫ from a to b of f = F(b) − F(a)</li>
+      </ul></div>
+      <div class="cheat"><h3>Multivariable calculus</h3><ul>
+        <li><b>∂f/∂x:</b> differentiate in x, hold y fixed</li>
+        <li><b>∇f</b> = (∂f/∂x, ∂f/∂y) — steepest ascent</li>
+        <li><b>Directional rate</b> = ∇f · u (u a unit vector)</li>
+        <li><b>Double integral:</b> inside out, one variable at a time</li>
+        <li><b>Constrained optimum:</b> ∇f = λ∇g</li>
+      </ul></div>
+      <div class="cheat"><h3>Linear algebra</h3><ul>
+        <li><b>Matrix product:</b> rows dotted with columns</li>
+        <li><b>det [[a, b], [c, d]]</b> = ad − bc</li>
+        <li><b>Inverse exists</b> exactly when det ≠ 0</li>
+        <li><b>Basis:</b> independent and spanning</li>
+        <li><b>Eigen:</b> Av = λv, found from det(A − λI) = 0</li>
+      </ul></div>
+      <div class="cheat"><h3>Differential equations</h3><ul>
+        <li><b>Separable:</b> y’s one side, x’s the other, integrate</li>
+        <li><b>y′ + P(x)y = Q(x):</b> integrating factor e^(∫P dx)</li>
+        <li><b>y′ = ky</b> → y = y₀eᵏᵗ</li>
+        <li><b>ay′′ + by′ + cy = 0:</b> solve ar² + br + c = 0</li>
+        <li><b>Logistic:</b> y′ = ry(1 − y/K), settles at K</li>
+      </ul></div>
+      <div class="cheat"><h3>College statistics</h3><ul>
+        <li><b>P(A | B)</b> = P(A and B) ÷ P(B)</li>
+        <li><b>Bayes:</b> P(A | B) = P(B | A)·P(A) ÷ P(B)</li>
+        <li><b>E(X)</b> = Σ value × probability</li>
+        <li><b>z</b> = (x − μ) ÷ σ · <b>standard error</b> = σ ÷ √n</li>
+        <li><b>95% interval</b> ≈ estimate ± 1.96 × standard error</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="section-head">
+      <h2>Words about numbers</h2>
+      <p>A pocket glossary, so the names of things never get in the way of understanding them.</p>
+    </div>
+    <div class="controls">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input id="gloss-search" type="search" placeholder="Search the glossary — try “slope”" aria-label="Search the glossary">
+      </label>
+    </div>
+    <dl class="glossary" id="glossary-list"></dl>
+  </section>
+
+  <footer>
+    <svg class="foot-owl" viewBox="0 0 240 262" aria-hidden="true">
+      <path d="M52 66 L38 26 L78 44 Z" fill="#3d5a76"/><path d="M188 66 L202 26 L162 44 Z" fill="#3d5a76"/>
+      <ellipse cx="120" cy="146" rx="82" ry="96" fill="#5b7f9e"/>
+      <ellipse cx="120" cy="176" rx="50" ry="58" fill="#eef3f6"/>
+      <circle cx="88" cy="100" r="34" fill="#f4f8fa"/><circle cx="152" cy="100" r="34" fill="#f4f8fa"/>
+      <circle cx="88" cy="100" r="13" fill="#1d2c3a"/><circle cx="152" cy="100" r="13" fill="#1d2c3a"/>
+      <circle cx="93" cy="95" r="4.5" fill="#fff"/><circle cx="157" cy="95" r="4.5" fill="#fff"/>
+      <circle cx="88" cy="100" r="30" fill="none" stroke="#16324a" stroke-width="5"/>
+      <circle cx="152" cy="100" r="30" fill="none" stroke="#16324a" stroke-width="5"/>
+      <path d="M108 124 Q120 116 132 124 Q126 140 120 142 Q114 140 108 124 Z" fill="#d9821e"/>
+      <path d="M120 156 L92 142 L92 170 Z M120 156 L148 142 L148 170 Z" fill="#14665a"/>
+      <circle cx="120" cy="156" r="8" fill="#0d4f45"/>
+      <g transform="rotate(8 120 48)"><path d="M120 12 L198 44 L120 76 L42 44 Z" fill="#16324a"/>
+      <path d="M88 58 L88 86 Q120 102 152 86 L152 58 L120 74 Z" fill="#24425e"/>
+      <path d="M42 44 L42 84" stroke="#d9821e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="42" cy="91" r="8" fill="#d9821e"/></g>
+    </svg>
+    <p><strong>Tally’s promise:</strong> maths is not a talent you are born with or without. It is a path, and every step on it can be learned. Come back whenever a number looks at you funny — he will be here, kettle on.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var TRAILS = [
+  {id:"numbers", name:"Trail 1 · Numbers & Operations", blurb:"Place value, the four operations, factors, and the rules that keep sums honest."},
+  {id:"fractions", name:"Trail 2 · Fractions, Decimals & Percents", blurb:"Parts of a whole, three ways of writing them, and how to move between them."},
+  {id:"ratios", name:"Trail 3 · Ratios, Data & Chance", blurb:"Comparing quantities, scaling recipes and maps, averages, and how likely things are."},
+  {id:"algebra", name:"Trail 4 · Algebra", blurb:"Letters standing in for numbers — expressions, equations, lines, and quadratics."},
+  {id:"geometry", name:"Trail 5 · Geometry & Measurement", blurb:"Angles, triangles, area, circles, volume, and moving shapes around."},
+  {id:"functions", name:"Trail 6 · Functions & Trigonometry", blurb:"Machines that turn inputs into outputs, and the maths of triangles and waves."},
+  {id:"precalc", name:"Trail 7 · Precalculus", blurb:"Sequences, curves, vectors, and the idea of approaching a value."},
+  {id:"calculus", name:"Trail 8 · Calculus", blurb:"Limits, derivatives, and integrals — the maths of change and accumulation."},
+  {id:"multivariable", name:"Trail 9 · Multivariable Calculus", blurb:"Surfaces, partial derivatives, gradients, and integrals over regions and along paths."},
+  {id:"linear-algebra", name:"Trail 10 · Linear Algebra", blurb:"Matrices, systems, determinants, vector spaces, and eigenvalues."},
+  {id:"differential-equations", name:"Trail 11 · Differential Equations", blurb:"Equations involving rates of change — and how to solve the classic families."},
+  {id:"college-stats", name:"Trail 12 · College Statistics & Probability", blurb:"Conditional probability, distributions, sampling, confidence intervals, and hypothesis tests."}
+];
+
+var LESSONS = [
+/* ---------- TRAIL 1 ---------- */
+{id:"place-value",trail:"numbers",title:"Place Value & Rounding",desc:"Why the 4 in 4,372 is worth four thousand — and how to round without guessing.",mins:6,
+ intro:"Every digit in a number has a job, and its job depends on where it stands. Once place value clicks, big numbers stop being scary and start being readable.",
+ blocks:[
+  ["Where a digit stands is what it is worth","In 4,372, the 4 means 4 thousands, the 3 means 3 hundreds, the 7 means 7 tens, and the 2 means 2 ones. Move one place left and a digit is worth ten times more; move right and it is worth a tenth as much. That is the whole secret of our number system.","4,372 = 4,000 + 300 + 70 + 2. The 7 is worth 70, not 7.","Reading 4,372 as “four-three-seven-two” hides the sizes. Say “four thousand, three hundred seventy-two” and the number tells you how big it is."],
+  ["Rounding: look at the neighbour","To round to a place, look at the digit immediately to its right. If that digit is 5 or more, round up; if it is 4 or less, leave the digit as it is. Everything to the right becomes zero (or disappears after a decimal point).","Round 4,372 to the nearest hundred: the tens digit is 7, so round up → 4,400.","Only the neighbour decides. In 4,349 to the nearest hundred, the tens digit is 4, so it rounds down to 4,300 — even though the 9 looks keen."],
+  ["Estimating before you calculate","Rounding first gives you a rough answer to check against. If your exact answer is nowhere near your estimate, something went wrong — and you have caught it yourself, which is rather the point.","398 + 605 ≈ 400 + 600 = 1,000. So an answer of 1,003 is believable; 103 is not.","Skipping the estimate and trusting the first answer that falls out of the pencil."],
+ ],
+ tip:"Mind you, estimating is not cheating — it is what engineers do before they touch a calculator. A rough answer first, then the exact one.",
+ quiz:[
+  ["In the number 56,814, what is the 6 worth?",["6","60","600","6,000"],3,"The 6 sits in the thousands place, so it is worth 6,000."],
+  ["Round 7,458 to the nearest hundred.",["7,400","7,500","7,460","8,000"],1,"The tens digit is 5, so the hundreds digit rounds up: 7,500."],
+ ]},
+{id:"add-sub",trail:"numbers",title:"Adding & Subtracting with Confidence",desc:"Column methods, regrouping, and the mental shortcuts that make sums feel easy.",mins:7,
+ intro:"Adding and subtracting are the same story told forwards and backwards. Line the places up, work column by column, and borrow or carry when a column overflows.",
+ blocks:[
+  ["Line up the places","Write ones under ones, tens under tens. Add each column; when a column reaches 10 or more, carry the extra ten into the next column. Subtraction works the same way, borrowing a ten from the neighbour when a column is too small.","486 + 357: ones 6+7=13, write 3 carry 1. Tens 8+5+1=14, write 4 carry 1. Hundreds 4+3+1=8. Answer: 843.","Starting from the left. Columns work right to left, because carries travel that way."],
+  ["Make a friendly number","Mental maths loves round numbers. To add 398, add 400 and subtract 2. To subtract 99, subtract 100 and add 1 back. You are allowed to take the scenic route if it is easier.","652 − 99 = 652 − 100 + 1 = 553.","Treating every sum as a column sum. For numbers near a round hundred, the friendly-number trick is faster and safer."],
+  ["Check by undoing","Subtraction undoes addition. If 843 − 357 gives you back 486, the addition was right. This one habit catches most slips.","486 + 357 = 843, and 843 − 357 = 486. ✓","Checking by redoing the same sum the same way — you will usually make the same slip twice. Undo it instead."],
+ ],
+ tip:"Rather a good trick, this: 1,000 minus any number is 999 minus that number, plus one. 1,000 − 637 = 363, just like that.",
+ quiz:[
+  ["What is 729 + 485?",["1,104","1,214","1,204","1,114"],1,"Ones 9+5=14, tens 2+8+1=11, hundreds 7+4+1=12 → 1,214."],
+  ["What is 800 − 267?",["543","533","633","467"],1,"800 − 267: 799 − 267 = 532, plus 1 = 533."],
+ ]},
+{id:"multiplication",trail:"numbers",title:"Multiplication, Step by Step",desc:"Times tables as patterns, then multiplying big numbers by breaking them apart.",mins:8,
+ intro:"Multiplication is fast adding of equal groups: 6 × 7 is six groups of seven. The trick to big multiplications is breaking one number into friendly pieces.",
+ blocks:[
+  ["Break it apart","To multiply 23 × 6, split 23 into 20 + 3. Then 20 × 6 = 120 and 3 × 6 = 18, so the answer is 138. This works for any size: 34 × 27 = 34 × 20 + 34 × 7 = 680 + 238 = 918.","47 × 8 = 40 × 8 + 7 × 8 = 320 + 56 = 376.","Multiplying digit by digit without place value — 23 × 6 is not “2×6=12, 3×6=18, so 1218.” The 2 is really 20."],
+  ["Tables have patterns","The 9 times table: digits add to 9 (9, 18, 27, 36…). The 5 table ends in 5 or 0. Doubling helps too: 7 × 8 = double 7 × 4 = double 28 = 56. You do not need to memorise everything at once — patterns carry you.","6 × 7: 5 × 7 = 35, plus one more 7 = 42.","Believing you must know every fact instantly before you may do real maths. Patterns and breaking apart are real maths."],
+  ["Multiplying by 10, 100, 1,000","Each digit shifts one place left for ×10, two for ×100. So 34 × 100 = 3,400. Decimals shift too: 3.4 × 10 = 34.","56 × 1,000 = 56,000. And 0.56 × 100 = 56.","“Just add zeros” — that breaks with decimals. 3.4 × 10 is 34, not 3.40. Digits move; zeros are just placeholders."],
+ ],
+ tip:"Splendid news: 6 × 7 and 7 × 6 are the same answer. Learn one, get the other free. Mathematicians call it commutativity; I call it a bargain.",
+ quiz:[
+  ["What is 38 × 7?",["216","266","276","256"],1,"30 × 7 = 210 and 8 × 7 = 56, so 210 + 56 = 266."],
+  ["What is 4.6 × 100?",["46","460","4,600","0.46"],1,"Multiplying by 100 shifts digits two places left: 4.6 → 460."],
+ ]},
+{id:"division",trail:"numbers",title:"Division & Remainders",desc:"Sharing, grouping, long division without tears, and what to do with leftovers.",mins:8,
+ intro:"Division asks two questions: how many in each share, or how many groups fit? Either way, it is multiplication running in reverse.",
+ blocks:[
+  ["Division undoes multiplication","If 7 × 8 = 56, then 56 ÷ 7 = 8 and 56 ÷ 8 = 7. When a division looks hard, ask “what times this gives that?” — the times tables are the map.","96 ÷ 8: what × 8 = 96? 12 × 8 = 96, so 96 ÷ 8 = 12.","Treating division as a separate mountain. It is the same mountain, walked down the other side."],
+  ["Chunking big divisions","For 952 ÷ 7, subtract friendly chunks of 7. 100 × 7 = 700, leaving 252. Then 30 × 7 = 210, leaving 42. Then 6 × 7 = 42. Total chunks: 100 + 30 + 6 = 136.","735 ÷ 5: 100×5=500 (235 left), 40×5=200 (35 left), 7×5=35. Answer 147.","Trying to do it all in one heroic step. Chunking is slower on paper and far more reliable."],
+  ["Remainders mean something","17 ÷ 5 = 3 remainder 2. But context decides the final answer: 17 children in cars of 5 need 4 cars; 17 cookies shared by 5 people gives 3 each with 2 left over.","29 ÷ 6 = 4 r5. Vans holding 6 need 5 vans for 29 people.","Reporting “4 remainder 5” when the question asked how many vans. Always ask what the leftover means."],
+ ],
+ tip:"A number divides by 3 if its digits add to a multiple of 3. 4,731: 4+7+3+1 = 15, so yes, it divides by 3. Rather elegant, that.",
+ quiz:[
+  ["What is 864 ÷ 8?",["102","108","112","98"],1,"800 ÷ 8 = 100 and 64 ÷ 8 = 8, so 108."],
+  ["43 people, boats hold 6 each. How many boats are needed?",["7","7 remainder 1","8","6"],2,"43 ÷ 6 = 7 remainder 1 — that last person still needs a boat, so 8."],
+ ]},
+{id:"factors",trail:"numbers",title:"Factors, Multiples & Primes",desc:"The building blocks of numbers: factors, multiples, primes, and greatest common factors.",mins:7,
+ intro:"Some numbers are built from smaller numbers multiplied together. Knowing a number’s factors is like knowing its ingredients — it makes fractions and algebra much easier later.",
+ blocks:[
+  ["Factors come in pairs","Factors of 24 are numbers that divide it exactly: 1, 2, 3, 4, 6, 8, 12, 24. They pair up: 1×24, 2×12, 3×8, 4×6. Multiples go the other way: multiples of 6 are 6, 12, 18, 24, 30…","Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.","Mixing up factors and multiples. Factors are smaller-or-equal and finite; multiples march on forever."],
+  ["Prime numbers","A prime has exactly two factors: 1 and itself. 2, 3, 5, 7, 11, 13… Every whole number can be built by multiplying primes, like atoms building molecules: 60 = 2 × 2 × 3 × 5.","Is 51 prime? 5+1=6, so 51 divides by 3: 51 = 3 × 17. Not prime.","Calling 1 prime — it has only one factor, so it is neither prime nor composite. And 2 is the only even prime."],
+  ["Greatest common factor & least common multiple","The GCF of 24 and 36 is 12, the biggest number dividing both. The LCM of 4 and 6 is 12, the smallest number both divide into. GCF simplifies fractions; LCM finds common denominators.","GCF of 18 and 27 is 9. LCM of 6 and 8 is 24.","Using the LCM when you wanted the GCF. “Greatest” that fits inside both vs “least” that both fit inside."],
+ ],
+ tip:"Every even number bigger than 2 is the sum of two primes — 20 = 3 + 17, 100 = 47 + 53. Nobody has proved it always works. Fancy that.",
+ quiz:[
+  ["Which of these is prime?",["27","29","33","39"],1,"29 has only factors 1 and 29. The others divide by 3."],
+  ["What is the greatest common factor of 24 and 40?",["4","6","8","12"],2,"Both divide by 8, and no larger number divides both."],
+ ]},
+{id:"order-integers",trail:"numbers",title:"Order of Operations & Negative Numbers",desc:"The traffic rules for sums with several operations, plus life below zero.",mins:7,
+ intro:"When a sum has several operations, everyone must agree which to do first — otherwise 2 + 3 × 4 could be 14 or 20. And numbers extend below zero, which turns out to be very useful.",
+ blocks:[
+  ["The order: brackets, powers, × ÷, + −","Parentheses first, then exponents, then multiplication and division left to right, then addition and subtraction left to right. Multiplication does not outrank division — they are equals, settled by reading order.","2 + 3 × 4 = 2 + 12 = 14. But (2 + 3) × 4 = 5 × 4 = 20. Brackets change everything.","Doing everything strictly left to right: 2 + 3 × 4 is 14, not 20."],
+  ["Negative numbers on the line","Negatives sit left of zero: −5 is colder than −2, and smaller. Adding a negative moves left; subtracting a negative moves right, because you are removing a debt.","−3 + 7 = 4. And 5 − (−2) = 7.","Thinking −8 is bigger than −3 because 8 is bigger than 3. On the number line, −8 is further left, so it is smaller."],
+  ["Multiplying negatives","Positive × negative = negative. Negative × negative = positive — the enemy of my enemy. So (−4) × (−3) = 12, while (−4) × 3 = −12.","(−6) × (−2) = 12. (−6) × 2 = −12.","Guessing the sign at the end. Decide the sign first, then multiply the sizes."],
+ ],
+ tip:"Think of negatives as owing money. Owing £5 is −5; having £5 of debt forgiven is subtracting a negative, and you are £5 better off. Quite right too.",
+ quiz:[
+  ["What is 5 + 2 × 6 − 4?",["38","13","17","9"],1,"Multiply first: 5 + 12 − 4 = 13."],
+  ["What is (−7) × (−3)?",["−21","21","−10","10"],1,"Negative times negative is positive: 21."],
+ ]},
+/* ---------- TRAIL 2 ---------- */
+{id:"fraction-meaning",trail:"fractions",title:"What a Fraction Really Means",desc:"Numerators, denominators, equivalent fractions, and comparing sizes fairly.",mins:7,
+ intro:"A fraction is a division wearing a disguise, and also a single number with its own place on the number line. ¾ is not two numbers — it is one amount, between 0 and 1.",
+ blocks:[
+  ["Top counts, bottom names","In ¾, the denominator 4 says the whole was cut into 4 equal pieces; the numerator 3 says we have 3 of them. Bigger denominator means smaller pieces, so ⅛ is smaller than ¼.","⅝ of a pizza: cut into 8, take 5 slices. More than half, less than whole.","Thinking ⅛ > ¼ because 8 > 4. More pieces means each piece is smaller."],
+  ["Equivalent fractions","Multiply top and bottom by the same number and the amount does not change: ½ = 2/4 = 3/6 = 50/100. Simplifying runs it backwards, dividing top and bottom by a common factor.","6/8 simplifies: divide both by 2 → ¾.","Adding to top and bottom: ½ is not 2/3. Only multiplying or dividing both keeps the value."],
+  ["Comparing fractions","Give them a common denominator, or compare each to a benchmark like ½. 5/9 is just over half; 4/9 is just under, so 5/9 is bigger without any heavy lifting.","Which is bigger, ⅔ or ¾? Twelfths: 8/12 vs 9/12, so ¾ wins.","Comparing numerators alone: 3/8 has a bigger top than 2/3, but 2/3 is the bigger amount."],
+ ],
+ tip:"A fraction bar means “divided by”. ¾ is literally 3 ÷ 4, which is 0.75. Whenever a fraction confuses you, do the division.",
+ quiz:[
+  ["Which fraction is equivalent to ⅔?",["4/6","3/4","2/5","6/8"],0,"Multiply top and bottom by 2: 4/6."],
+  ["Which is largest?",["⅜","½","⅝","¼"],2,"In eighths: 3/8, 4/8, 5/8, 2/8 — so ⅝ is largest."],
+ ]},
+{id:"fraction-add",trail:"fractions",title:"Adding & Subtracting Fractions",desc:"Common denominators, mixed numbers, and why you never add the bottoms.",mins:8,
+ intro:"You can only add pieces of the same size. Halves plus quarters needs converting first — just as you would not add 2 apples to 3 oranges and call it 5 applanges.",
+ blocks:[
+  ["Same denominator: just add the tops","⅜ + ⅜ = 5/8. The piece size stays eighths; only the count changes. The denominator never gets added.","2/7 + 4/7 = 6/7.","⅜ + ⅜ = 5/16 is the classic slip. The bottom names the piece size — it does not change when you gather pieces."],
+  ["Different denominators: convert first","Find a common denominator (the LCM), rewrite both fractions, then add. ½ + ⅓ = 3/6 + 2/6 = 5/6. Simplify at the end if you can.","¾ − ⅔ = 9/12 − 8/12 = 1/12.","Adding straight across: ½ + ⅓ ≠ 2/5. That answer is smaller than ½, which should smell wrong."],
+  ["Mixed numbers","2¾ + 1½: add wholes (3) and fractions (¾ + 2/4 = 5/4 = 1¼), total 4¼. Or convert everything to improper fractions first — whichever feels steadier.","3⅓ − 1⅔: borrow a whole → 2 4/3 − 1⅔ = 1⅔.","Subtracting fractions when the top one is smaller without borrowing: ⅓ − ⅔ needs a borrowed whole first."],
+ ],
+ tip:"Estimate first, always. ½ + ⅓ must be more than ½ and less than 1. If your answer falls outside that, have another look. Splendid habit, that.",
+ quiz:[
+  ["What is ⅔ + ¼?",["3/6","11/12","7/12","3/7"],1,"Twelfths: 8/12 + 3/12 = 11/12."],
+  ["What is 2½ + 1¾?",["3¼","4¼","3¾","4½"],1,"Wholes 3, fractions 2/4 + 3/4 = 5/4 = 1¼, total 4¼."],
+ ]},
+{id:"fraction-mult",trail:"fractions",title:"Multiplying & Dividing Fractions",desc:"“Of” means multiply, and dividing means flip and multiply — here is why.",mins:8,
+ intro:"Multiplying fractions is the friendly one: straight across. Dividing has the famous flip. Both make sense once you see what they are really asking.",
+ blocks:[
+  ["Multiply straight across","⅔ × ¾ = 6/12 = ½. Tops times tops, bottoms times bottoms. Notice the answer got smaller — multiplying by a fraction less than 1 shrinks things.","½ of ¾ of a cake is ⅜ of the cake: ½ × ¾ = ⅜.","Expecting multiplication to always make things bigger. Times a fraction, and it shrinks."],
+  ["Divide: flip the second, then multiply","¾ ÷ ⅜ asks “how many ⅜ fit in ¾?” Answer: 2. The shortcut: flip the divisor and multiply — ¾ × 8/3 = 24/12 = 2. Flip only the second fraction, never the first.","⅔ ÷ ¼ = ⅔ × 4 = 8/3 = 2⅔.","Flipping the first fraction, or both. Only the one you are dividing by gets flipped."],
+  ["Cancel before you multiply","If a top and a bottom share a factor, cancel first to keep numbers small. 6/7 × 14/9: cancel 6 with 9 (→2 and 3) and 14 with 7 (→2 and 1), giving 4/3.","15/16 × 8/5: cancel to 3/2 × 1/1 = 3/2.","Multiplying huge numbers then simplifying at the end. Cancelling first is the same maths with smaller numbers."],
+ ],
+ tip:"“Of” is multiplication in disguise. Half of 20, ¾ of a pizza, 10% of £50 — all multiplications. Once you spot it, word problems get much friendlier.",
+ quiz:[
+  ["What is ⅗ × ⅚?",["8/11","½","15/30","3/10"],1,"15/30 simplifies to ½."],
+  ["What is ¾ ÷ ½?",["3/8","1½","⅔","1¼"],1,"Flip and multiply: ¾ × 2 = 6/4 = 1½."],
+ ]},
+{id:"decimals",trail:"fractions",title:"Decimals & Money Maths",desc:"Tenths and hundredths, adding with lined-up points, and multiplying decimals sanely.",mins:7,
+ intro:"Decimals are fractions with denominators of 10, 100, 1,000 — which is why money, with its hundredths, is decimal maths in everyday clothes.",
+ blocks:[
+  ["Place value continues past the point","0.372 is 3 tenths, 7 hundredths, 2 thousandths. The first place after the point is tenths, not “oneths”. Compare decimals place by place: 0.45 > 0.405 because at hundredths, 5 > 0.","0.7 = 0.70 = 0.700. Extra zeros at the end change nothing.","Thinking 0.45 < 0.405 because 45 < 405. Line the places up: 0.450 vs 0.405."],
+  ["Add and subtract: line up the points","Write decimals so the points align, pad with zeros, then add as whole numbers. £3.5 + £2.75 becomes 3.50 + 2.75 = 6.25.","7.4 − 2.85 = 7.40 − 2.85 = 4.55.","Lining up the right-hand edges like whole numbers. With decimals, the point is the anchor."],
+  ["Multiply and divide decimals","Multiply as whole numbers, then count decimal places: 0.3 × 0.4 → 3 × 4 = 12, two decimal places → 0.12. Dividing by 10, 100 shifts digits right: 5.6 ÷ 100 = 0.056.","2.5 × 0.4 = 1.0. (25 × 4 = 100, two places → 1.00.)","Expecting 0.3 × 0.4 to be bigger than both. Multiplying two numbers below 1 gives something smaller still."],
+ ],
+ tip:"Money is the finest decimal practice there is. £4.99 is “just under five pounds” — shops know exactly what they are doing, mind you.",
+ quiz:[
+  ["Which is largest?",["0.65","0.605","0.56","0.6"],0,"0.65 = 0.650, which beats 0.605, 0.600, and 0.560."],
+  ["What is 0.6 × 0.5?",["3.0","0.30","0.03","1.1"],1,"6 × 5 = 30, two decimal places → 0.30."],
+ ]},
+{id:"percents",trail:"fractions",title:"Percents in Real Life",desc:"Percent means per hundred — discounts, tips, interest, and percent change.",mins:8,
+ intro:"A percent is a fraction out of 100, which makes it the world’s favourite way to compare amounts. 25% is ¼, 50% is ½, 10% is a tenth — the landmarks are worth knowing cold.",
+ blocks:[
+  ["Finding a percent of an amount","Build from 10% and 1%. 10% of 80 is 8; 1% is 0.8. So 15% of 80 = 8 + 4 = 12. Or multiply: 0.15 × 80 = 12. Both routes, same destination.","20% of £45 = 2 × £4.50 = £9.","Finding 10% by dividing by 10, then forgetting you wanted 20%. Build carefully, piece by piece."],
+  ["Discounts and increases","A 30% discount means you pay 70%. Multiply by 0.70 in one step. A 5% increase means multiply by 1.05. One multiplication beats two steps and makes fewer errors.","£60 with 25% off: pay 75% → 0.75 × 60 = £45.","Subtracting 25 from £60 for “25% off”. Percent is relative to the amount, not a fixed number of pounds."],
+  ["Percent change","Change ÷ starting amount × 100. Rising from 40 to 50 is +10 on a start of 40, so +25%. Falling back from 50 to 40 is −10 on 50, so −20%. The starting point matters.","Price drops £80 → £60: change 20, start 80, so 25% off.","Dividing by the new amount. Percent change is always measured against where you started."],
+ ],
+ tip:"A 50% increase followed by a 50% decrease does not bring you home: 100 → 150 → 75. Percentages are slippery little things — always ask “percent of what?”",
+ quiz:[
+  ["What is 30% of 90?",["27","30","13","37"],0,"10% of 90 is 9, so 30% is 27."],
+  ["A £80 jacket is 20% off. What do you pay?",["£60","£64","£66","£72"],1,"You pay 80%: 0.8 × 80 = £64."],
+ ]},
+/* ---------- TRAIL 3 ---------- */
+{id:"ratios",trail:"ratios",title:"Ratios & Proportions",desc:"Comparing two quantities, scaling recipes, and solving proportions with confidence.",mins:7,
+ intro:"A ratio compares two amounts: 3 parts flour to 2 parts sugar. A proportion says two ratios are equal, which is how you scale anything from recipes to maps.",
+ blocks:[
+  ["Ratios simplify like fractions","12:8 simplifies dividing both sides by 4 → 3:2. The ratio keeps the relationship, not the amounts. Order matters: 3:2 is not 2:3.","A class of 15 girls and 10 boys is 15:10 = 3:2.","Simplifying only one side, or swapping the order halfway through a problem. Label what each number stands for."],
+  ["Sharing in a ratio","Share £50 in the ratio 3:2. Total parts = 5, each part = £10, so the shares are £30 and £20. Find one part first — everything else follows.","Share 24 sweets in ratio 5:3. Parts = 8, each = 3, shares 15 and 9.","Dividing £50 by 3 and by 2 separately. The parts must add up to the whole."],
+  ["Proportions: cross-multiply","If 3/4 = x/20, cross-multiply: 3 × 20 = 4x, so x = 15. Any “same rate, different amount” problem is a proportion in disguise.","A map: 2 cm = 5 km. For 7 cm: 2/5 = 7/x → x = 17.5 km.","Setting up the proportion with mismatched units — centimetres over kilometres on one side, kilometres over centimetres on the other."],
+ ],
+ tip:"Recipes are ratios you can eat. Double the cake, double everything — except, mind you, the cooking time, which refuses to behave proportionally.",
+ quiz:[
+  ["Share £60 in the ratio 2:3. What is the larger share?",["£24","£30","£36","£40"],2,"5 parts of £12; larger share is 3 × £12 = £36."],
+  ["If 4 pens cost £6, what do 10 pens cost?",["£12","£15","£16","£24"],1,"Each pen is £1.50, so 10 pens cost £15."],
+ ]},
+{id:"rates",trail:"ratios",title:"Unit Rates & Scaling",desc:"Speed, price per item, and comparing deals fairly by reducing to one.",mins:7,
+ intro:"A unit rate tells you the amount per one: miles per hour, pounds per kilogram. Reduce everything to “per one” and comparisons become trivial.",
+ blocks:[
+  ["Divide to get per one","180 miles in 3 hours is 180 ÷ 3 = 60 miles per hour. £4.80 for 6 rolls is £0.80 per roll. The unit rate is the fairest comparison there is.","500 g for £2.50 is £0.50 per 100 g; 750 g for £3.30 is £0.44 per 100 g. The bigger bag wins.","Comparing total prices of different-sized packs. Always reduce to the same unit first."],
+  ["Speed, distance, time","Speed = distance ÷ time. Rearranged: distance = speed × time, and time = distance ÷ speed. One triangle of facts, three formulas.","At 45 mph for 2.5 hours: 45 × 2.5 = 112.5 miles.","Mixing minutes and hours: 90 minutes is 1.5 hours, not 1.90. Convert before you calculate."],
+  ["Scaling up and down","A model at scale 1:50 means 1 cm represents 50 cm. Real length = model × 50. Photographs, maps, and blueprints all live on this idea.","On a 1:25,000 map, 4 cm = 100,000 cm = 1 km.","Multiplying when you should divide. Ask: should the real thing be bigger or smaller than the drawing?"],
+ ],
+ tip:"Supermarket shelf labels show price per 100 g precisely so you can compare. Rather sporting of them. Use it — the “bigger” pack is not always cheaper.",
+ quiz:[
+  ["A car travels 240 miles in 4 hours. Its average speed?",["50 mph","60 mph","65 mph","80 mph"],1,"240 ÷ 4 = 60 mph."],
+  ["Which is better value: 400 g for £2, or 600 g for £2.70?",["400 g pack","600 g pack","Same value","Cannot tell"],1,"Per 100 g: 50p vs 45p. The 600 g pack is better value."],
+ ]},
+{id:"probability",trail:"ratios",title:"Probability: How Likely?",desc:"Chances as fractions, the probability scale, and why “due” is a myth.",mins:7,
+ intro:"Probability measures likelihood from 0 (impossible) to 1 (certain). For fair coins, dice, and spinners, it is simply favourable outcomes over total outcomes.",
+ blocks:[
+  ["Favourable over total","A fair die: P(rolling a 6) = 1/6. P(rolling an even number) = 3/6 = ½. Count what you want, divide by everything that could happen.","Bag with 3 red and 5 blue counters: P(red) = 3/8.","Forgetting outcomes must be equally likely. A biased spinner breaks the simple counting rule."],
+  ["The complement","P(not happening) = 1 − P(happening). If rain chance is 30%, no-rain is 70%. Often the complement is the easier thing to calculate.","P(not rolling a 6) = 1 − 1/6 = 5/6.","Adding probabilities that overlap. P(red or blue) needs care if something is both."],
+  ["Independent events multiply","Coin then die: P(heads and a 6) = ½ × 1/6 = 1/12. “And” for independent events means multiply; the coin does not remember, and neither does the die.","Two coins both heads: ½ × ½ = ¼.","Believing a run of heads makes tails “due”. Each flip starts fresh — the coin has no memory and no conscience."],
+ ],
+ tip:"Weather forecasts saying “30% chance of rain” mean: on days like this, it rained about 3 times in 10. Probability is long-run frequency wearing a smart coat.",
+ quiz:[
+  ["A bag holds 4 green and 6 yellow marbles. P(green)?",["4/6","2/5","6/10","4/10 simplified to 1/4"],1,"4 out of 10 = 2/5."],
+  ["Two fair coins are flipped. P(both tails)?",["½","¼","¾","⅓"],1,"½ × ½ = ¼."],
+ ]},
+{id:"statistics",trail:"ratios",title:"Averages & Data",desc:"Mean, median, mode, range — and choosing the average that tells the truth.",mins:7,
+ intro:"An average squeezes a pile of numbers into one representative value. There are three common kinds, and they can tell quite different stories about the same data.",
+ blocks:[
+  ["Mean, median, mode","Mean: add all, divide by how many. Median: the middle value when ordered. Mode: the most common. Range: biggest minus smallest, a measure of spread.","Data 4, 7, 7, 10, 12: mean = 40/5 = 8, median = 7, mode = 7, range = 8.","Finding the median without ordering the data first. The middle of the list as written is meaningless."],
+  ["Outliers pull the mean","Salaries 30, 32, 35, 38, 500 (thousands): mean = 127, median = 35. One huge value drags the mean up; the median shrugs. That is why house prices are usually reported as medians.","Adding one 100 to 5, 6, 7, 8: mean jumps from 6.5 to 25.2; median moves from 6.5 to 7.","Quoting a mean when an outlier is doing all the talking. Ask which average, and look at the spread."],
+  ["Reading charts honestly","Bar charts should start at zero, or differences look exaggerated. Averages without sample sizes hide a lot. Always ask: compared to what, out of how many?","A chart zoomed from 90 to 100 can make a tiny rise look like a mountain.","Trusting the picture over the axis labels. Read the scale first, admire the bars second."],
+ ],
+ tip:"“Average” is a slippery word, rather like “soon”. Whenever someone quotes one, ask which kind — mean, median, or mode. It changes the story more often than you would think.",
+ quiz:[
+  ["What is the median of 3, 9, 5, 12, 7?",["5","7","9","7.2"],1,"Ordered: 3, 5, 7, 9, 12. The middle is 7."],
+  ["The mean of 6, 10, 14, and x is 11. What is x?",["12","14","10","16"],1,"Total must be 44; 6+10+14 = 30, so x = 14."],
+ ]},
+/* ---------- TRAIL 4 ---------- */
+{id:"expressions",trail:"algebra",title:"Expressions & Variables",desc:"Letters for unknown numbers, simplifying, and expanding brackets.",mins:7,
+ intro:"Algebra begins when a letter stands in for a number we do not know yet — or one that can change. 3x + 5 is a recipe: triple the number, add five.",
+ blocks:[
+  ["Like terms combine","3x + 2x = 5x, but 3x + 2y stays as it is — different letters, different things. Constants combine with constants. Simplifying is tidying, not changing value.","5a + 3b − 2a + b = 3a + 4b.","Adding unlike terms: 3x + 2 is not 5x. If x = 10, 3x + 2 = 32, not 50."],
+  ["Expanding brackets","Multiply everything inside by what is outside: 4(x + 3) = 4x + 12. Mind the signs: −2(x − 5) = −2x + 10.","3(2y − 4) = 6y − 12.","Multiplying only the first term: 4(x + 3) ≠ 4x + 3. Every term inside gets multiplied."],
+  ["Substituting values","If x = 4, then 2x² + 3x = 2(16) + 12 = 44. Powers before multiplication, per the order of operations. Brackets around the substituted value keep negatives safe.","If a = −3, a² = (−3)² = 9.","Writing −3² and getting −9 when you meant (−3)² = 9. Brackets are your friends."],
+ ],
+ tip:"Letters are just numbers in fancy dress. If 3x confuses you, try x = 10: 30. Then the algebra usually behaves itself.",
+ quiz:[
+  ["Simplify 7x − 3x + 4.",["4x + 4","8x","4x − 4","11x"],0,"7x − 3x = 4x, and the 4 stays: 4x + 4."],
+  ["Expand 5(2x − 3).",["10x − 3","7x − 8","10x − 15","10x + 15"],2,"5 × 2x = 10x and 5 × (−3) = −15."],
+ ]},
+{id:"equations",trail:"algebra",title:"Solving Equations",desc:"Balancing both sides, undoing operations, and checking your answer.",mins:8,
+ intro:"An equation is a balance scale: whatever you do to one side, you must do to the other. Solving means undoing operations until the letter stands alone.",
+ blocks:[
+  ["Undo in reverse order","3x + 5 = 20. Undo the +5 first: 3x = 15. Then undo ×3: x = 5. Last thing done to x is first thing undone.","x/4 − 2 = 3 → x/4 = 5 → x = 20.","Dividing by 3 before subtracting 5, and mangling the 5. Reverse order keeps it clean."],
+  ["Letters on both sides","5x − 3 = 2x + 9. Subtract 2x from both sides: 3x − 3 = 9, so 3x = 12 and x = 4. Gather letters on one side, numbers on the other.","7x + 2 = 3x + 18 → 4x = 16 → x = 4.","Moving a term across without changing its sign. Doing the same to both sides avoids the trap entirely."],
+  ["Always check","Put x = 4 back in: 5(4) − 3 = 17 and 2(4) + 9 = 17. ✓ Thirty seconds of checking catches nearly every slip.","If the two sides disagree, the error is in your working, not the universe.","Skipping the check because it “looked right”. Looking right is how errors travel."],
+ ],
+ tip:"Think of it as unwrapping a parcel. The letter was wrapped in operations; you unwrap in reverse. Rather satisfying when it comes out clean.",
+ quiz:[
+  ["Solve 4x − 7 = 21.",["x = 3.5","x = 7","x = 5","x = 28"],1,"4x = 28, so x = 7."],
+  ["Solve 6x + 4 = 2x + 20.",["x = 6","x = 3","x = 4","x = 8"],2,"4x = 16, so x = 4."],
+ ]},
+{id:"inequalities",trail:"algebra",title:"Inequalities",desc:"Greater than, less than, number lines — and the sign-flip rule.",mins:6,
+ intro:"Inequalities compare rather than equal: x > 5 means x is anything bigger than 5. They solve like equations, with one famous twist.",
+ blocks:[
+  ["Solving works the same way","2x + 3 < 11 → 2x < 8 → x < 4. Adding, subtracting, and dividing by positives behave exactly as in equations.","x − 5 ≥ 2 → x ≥ 7.","Treating < like = and giving a single answer. Inequalities describe a whole range of values."],
+  ["Flip when multiplying or dividing by a negative","−2x > 10 → x < −5. The sign flips because negatives reverse order on the number line: 3 > 2, but −3 < −2.","−x ≤ 4 → x ≥ −4.","Forgetting the flip — the single most common inequality error, and now you know to watch for it."],
+  ["Showing solutions","On a number line, an open circle means “not included” (< or >), a filled circle means “included” (≤ or ≥), with shading toward the solutions.","x ≥ 7: filled circle at 7, shade right.","Shading the wrong direction. Test a value: for x ≥ 7, does 10 work? Yes — shade toward 10."],
+ ],
+ tip:"Test a number from your answer region in the original inequality. If it works, splendid; if not, you have likely missed the flip.",
+ quiz:[
+  ["Solve 3x − 4 ≤ 11.",["x ≤ 5","x ≥ 5","x ≤ 3","x < 5"],0,"3x ≤ 15, so x ≤ 5."],
+  ["Solve −4x > 20.",["x > −5","x < −5","x > 5","x < 5"],1,"Divide by −4 and flip: x < −5."],
+ ]},
+{id:"linear",trail:"algebra",title:"Slope & Straight Lines",desc:"y = mx + b, gradient as steepness, and reading graphs like stories.",mins:8,
+ intro:"Every straight line can be written y = mx + b. The m is the slope — how steep — and b is where it crosses the y-axis. Two numbers describe the whole line.",
+ blocks:[
+  ["Slope is rise over run","Slope = change in y ÷ change in x. A line through (0, 1) and (2, 7) rises 6 over a run of 2, so m = 3 and the equation is y = 3x + 1. Positive slopes climb; negative slopes descend.","Through (1, 2) and (3, 10): slope = 8/2 = 4.","Computing run over rise. Slope is vertical change per horizontal step — rise over run."],
+  ["Parallel and perpendicular","Parallel lines share the same slope. Perpendicular slopes multiply to −1: if one is 2, the other is −½. Flip and negate.","y = 3x + 1 is parallel to y = 3x − 7, and perpendicular to y = −⅓x + 2.","Thinking perpendicular means “negative of” only. It is flip and negate: 3 → −⅓."],
+  ["Graphs tell stories","A distance–time graph: flat means stopped, steep means fast, sloping down means coming back. Before calculating anything, narrate the graph in words.","A filling bath graph curves: steep at first, flattening as it fills — if the tap slows, so does the rise.","Reading the height of the line as speed. On distance–time graphs, steepness is speed, not height."],
+ ],
+ tip:"Slope is everywhere: wheelchair ramps, roof pitches, “the price rises £3 per week”. Once you see rise over run, you cannot unsee it. Rather wonderful.",
+ quiz:[
+  ["What is the slope of y = −2x + 5?",["5","−2","2","−5"],1,"In y = mx + b, m is the slope: −2."],
+  ["A line passes through (0, 3) and (4, 11). Its equation?",["y = 2x + 3","y = 3x + 4","y = 4x + 3","y = 2x + 11"],0,"Slope = 8/4 = 2, intercept 3: y = 2x + 3."],
+ ]},
+{id:"systems",trail:"algebra",title:"Systems of Equations",desc:"Two equations, two unknowns — substitution, elimination, and where lines cross.",mins:8,
+ intro:"Sometimes one equation is not enough: two unknowns need two facts. A system’s solution is the point that satisfies both — where the two lines cross.",
+ blocks:[
+  ["Substitution","If y = 2x and x + y = 12, substitute: x + 2x = 12, so x = 4 and y = 8. Best when one variable is already isolated.","y = x + 3 and 2x + y = 12 → 2x + x + 3 = 12 → x = 3, y = 6.","Substituting into the same equation you took it from — that just gives an identity. Use the other equation."],
+  ["Elimination","x + y = 10 and x − y = 4. Add them: 2x = 14, so x = 7, then y = 3. Line up terms and add or subtract to eliminate one variable.","2x + y = 11 and x + y = 7: subtract → x = 4, y = 3.","Adding equations whose terms do not cancel anything. Sometimes you must multiply one equation first to set up the elimination."],
+  ["The picture","Each equation is a line. One crossing point: one solution. Parallel lines: no solution. Same line twice: infinitely many. The algebra and the picture always agree.","x + y = 10 and 2x + 2y = 20 are the same line — infinite solutions.","Assuming every system has exactly one answer. Parallel lines never meet, however politely you ask."],
+ ],
+ tip:"Two coffees and a muffin cost £9; one coffee and a muffin cost £6. Subtract: a coffee is £3. You have been solving systems in cafés for years.",
+ quiz:[
+  ["Solve: x + y = 9 and x − y = 3.",["x=6, y=3","x=5, y=4","x=7, y=2","x=3, y=6"],0,"Adding: 2x = 12, x = 6, then y = 3."],
+  ["If y = 3x and x + y = 16, what is x?",["3","4","5","6"],1,"x + 3x = 16, so 4x = 16 and x = 4."],
+ ]},
+{id:"exponents",trail:"algebra",title:"Exponents & Polynomials",desc:"Powers, the exponent rules, and adding and multiplying polynomials.",mins:8,
+ intro:"An exponent counts repeated multiplication: x³ is x·x·x. The rules all come from counting those factors, which makes them easy to rebuild if you forget.",
+ blocks:[
+  ["The exponent rules","Multiply: add exponents — x²·x³ = x⁵. Divide: subtract — x⁵/x² = x³. Power of a power: multiply — (x²)³ = x⁶. Anything to the power 0 is 1, and x⁻² means 1/x².","2³ × 2⁴ = 2⁷ = 128. And 5⁰ = 1.","Multiplying exponents when multiplying powers: x²·x³ is x⁵, not x⁶. Count the factors: two x’s then three x’s is five x’s."],
+  ["Polynomials","A polynomial is a sum of terms like 3x² − 5x + 2. Add by combining like terms. Multiply by distributing every term: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6.","(x − 4)(x + 4) = x² − 16. The middle terms cancel — difference of squares.","(x + 2)² ≠ x² + 4. It is x² + 4x + 4. Square the whole bracket, middle term included."],
+  ["Scientific notation","Huge and tiny numbers shrink into a × 10ⁿ form: 3,400,000 = 3.4 × 10⁶, and 0.00052 = 5.2 × 10⁻⁴. Scientists use it because counting zeros is nobody’s idea of fun.","The speed of light ≈ 3 × 10⁸ metres per second.","Moving the decimal the wrong way for negative exponents. 10⁻⁴ is tiny, so 5.2 × 10⁻⁴ is tiny."],
+ ],
+ tip:"Fold a paper 42 times and it would reach the Moon — doubling is that powerful. Exponents are why small rates of growth deserve respect.",
+ quiz:[
+  ["Simplify x³ · x⁴.",["x⁷","x¹²","2x⁷","x¹"],0,"Add exponents: 3 + 4 = 7."],
+  ["Expand (x + 5)(x − 2).",["x² + 3x − 10","x² − 3x − 10","x² + 7x − 10","x² − 10"],0,"x² −2x +5x −10 = x² + 3x − 10."],
+ ]},
+{id:"quadratics",trail:"algebra",title:"Factoring & Quadratic Equations",desc:"Undoing polynomial multiplication, the zero-product rule, and the quadratic formula.",mins:9,
+ intro:"A quadratic equation has an x² term: x² − 5x + 6 = 0. Usually two solutions. Factoring is the fastest route when the numbers are kind; the formula always works.",
+ blocks:[
+  ["Factoring","Find two numbers that multiply to 6 and add to −5: −2 and −3. So x² − 5x + 6 = (x − 2)(x − 3). Check by expanding.","x² + 7x + 12 = (x + 3)(x + 4), since 3 × 4 = 12 and 3 + 4 = 7.","Factoring with numbers that multiply correctly but add wrongly. Both conditions must hold."],
+  ["The zero-product rule","If (x − 2)(x − 3) = 0, one factor must be zero, so x = 2 or x = 3. This only works when one side equals zero — move everything there first.","x² = 5x → x² − 5x = 0 → x(x − 5) = 0 → x = 0 or 5.","Dividing both sides by x and losing the x = 0 solution. Factor instead."],
+  ["The quadratic formula","For ax² + bx + c = 0: x = (−b ± √(b² − 4ac)) / 2a. The part under the root, b² − 4ac, tells you how many real solutions: positive two, zero one, negative none.","x² − 4x + 1 = 0: x = (4 ± √12)/2 = 2 ± √3.","Forgetting the ±, or dividing only part of the numerator by 2a. The whole top goes over 2a."],
+ ],
+ tip:"A thrown ball follows a quadratic — up, peak, down. The two solutions are when it is at ground level: launch and landing. Rather poetic for algebra.",
+ quiz:[
+  ["Solve x² − 9 = 0.",["x = 3 only","x = 3 or x = −3","x = 9 or x = −9","No solution"],1,"(x−3)(x+3) = 0, so x = 3 or x = −3."],
+  ["Factor x² + 5x + 6.",["(x+1)(x+6)","(x+2)(x+3)","(x−2)(x−3)","(x+5)(x+1)"],1,"2 × 3 = 6 and 2 + 3 = 5."],
+ ]},
+/* ---------- TRAIL 5 ---------- */
+{id:"angles",trail:"geometry",title:"Angles & Lines",desc:"Degrees, complementary and supplementary angles, and parallel-line patterns.",mins:7,
+ intro:"An angle measures a turn. A full turn is 360°, a half turn 180° (a straight line), a quarter turn 90° (a right angle). Most angle facts are built from those three.",
+ blocks:[
+  ["Complementary and supplementary","Complementary angles add to 90°; supplementary add to 180°. Angles on a straight line sum to 180°, and around a point to 360°.","An angle of 35° has complement 55° and supplement 145°.","Mixing the two up. C comes before S, 90 before 180 — complementary is the smaller sum."],
+  ["Parallel lines and a transversal","When a line crosses parallels, corresponding angles are equal (F shape), alternate angles are equal (Z shape), and co-interior angles sum to 180° (C shape).","If one angle is 110°, its alternate angle is also 110°, and its co-interior partner is 70°.","Applying these rules when the lines are not parallel. No parallels, no promises."],
+  ["Vertically opposite angles","When two lines cross, opposite angles are equal. It follows from straight-line sums, and it is quietly one of the most used facts in geometry.","Crossing lines make angles 70°, 110°, 70°, 110° around the point.","Assuming adjacent angles at a crossing are equal. Adjacent ones sum to 180°; opposite ones match."],
+ ],
+ tip:"Clock hands make a fine angle puzzle. At 3 o’clock they are 90° apart; at 6, 180°. The minute hand moves 6° per minute — mind you, the hour hand creeps too.",
+ quiz:[
+  ["Two angles are supplementary. One is 68°. The other?",["22°","112°","122°","32°"],1,"180 − 68 = 112°."],
+  ["Angles around a point: 90°, 120°, 80°, and x. Find x.",["60°","70°","80°","90°"],1,"360 − 290 = 70°."],
+ ]},
+{id:"triangles",trail:"geometry",title:"Triangles & Pythagoras",desc:"Angle sums, triangle types, and the most famous theorem in mathematics.",mins:8,
+ intro:"Every triangle’s angles sum to 180°. And in a right triangle, the sides obey a² + b² = c² — a fact builders have used for thousands of years.",
+ blocks:[
+  ["Angles sum to 180°","Know two angles, subtract from 180 for the third. In an isosceles triangle, base angles are equal; in an equilateral, all are 60°.","Angles 50° and 65° → third is 180 − 115 = 65°. Isosceles, as it happens.","Using 360° for a triangle. That is quadrilaterals. Triangles are 180°, always."],
+  ["Pythagoras","In a right triangle, a² + b² = c² where c is the hypotenuse, opposite the right angle. Legs 3 and 4 give hypotenuse 5 — the famous 3-4-5 triangle.","Legs 6 and 8: c² = 36 + 64 = 100, so c = 10.","Applying it to triangles without a right angle, or calling a leg the hypotenuse. The hypotenuse is always the longest side."],
+  ["Finding a shorter side","Rearrange: a² = c² − b². Hypotenuse 13, one leg 5: a² = 169 − 25 = 144, so a = 12.","A ladder 10 m reaches a wall 6 m from its foot: height² = 100 − 36 = 64, height 8 m.","Adding squares when you should subtract. If you are finding a leg, the hypotenuse square is the one you subtract from."],
+ ],
+ tip:"Builders check corners are square with a 3-4-5 triangle of string. Pythagoras, still on site after two and a half millennia. Splendid staying power.",
+ quiz:[
+  ["A triangle has angles 90° and 35°. The third angle?",["45°","55°","65°","35°"],1,"180 − 125 = 55°."],
+  ["Right triangle legs 9 and 12. Hypotenuse?",["15","21","13","18"],0,"81 + 144 = 225, and √225 = 15."],
+ ]},
+{id:"area",trail:"geometry",title:"Area & Perimeter",desc:"Covering versus fencing, and formulas for the shapes you actually meet.",mins:7,
+ intro:"Perimeter is the fence around a shape; area is the carpet inside it. Keeping those two straight — and their units — is half the battle.",
+ blocks:[
+  ["Rectangles and triangles","Rectangle area = length × width; perimeter = 2(length + width). Triangle area = ½ × base × height, where height is perpendicular to the base.","Triangle base 10, height 6: area = ½ × 60 = 30 square units.","Using a slanted side as the triangle’s height. Height must meet the base at a right angle."],
+  ["Parallelograms and trapezoids","Parallelogram area = base × height (slant does not matter). Trapezoid area = ½ × (sum of parallel sides) × height — average the two parallel sides, times height.","Trapezoid parallel sides 8 and 12, height 5: ½ × 20 × 5 = 50.","Multiplying the slanted side in a parallelogram. Only the perpendicular height counts."],
+  ["Units tell the story","Lengths in cm, areas in cm², volumes in cm³. If your area answer is in plain cm, something is off. Converting: 1 m² = 10,000 cm², because 100 × 100.","A 2 m by 3 m rug is 6 m² — not 600 cm², but 60,000 cm².","Converting areas with the length factor: 1 m² is not 100 cm². Square the conversion too."],
+ ],
+ tip:"Same perimeter, different area: a long thin garden and a square one can share a fence length but hold very different amounts of lawn. Squares are the most area-efficient rectangles.",
+ quiz:[
+  ["Area of a triangle with base 14 and height 5?",["70","35","19","45"],1,"½ × 14 × 5 = 35."],
+  ["A rectangle is 9 by 4. Its perimeter?",["36","13","26","18"],2,"2 × (9 + 4) = 26."],
+ ]},
+{id:"circles",trail:"geometry",title:"Circles",desc:"Radius, diameter, circumference, area — and where π comes from.",mins:7,
+ intro:"For every circle, circumference divided by diameter is the same number: π ≈ 3.14159. That one constant unlocks both circle formulas.",
+ blocks:[
+  ["Circumference","C = 2πr, or π × diameter. Radius 7: C = 14π ≈ 44.0. The rim of a wheel, the distance it rolls in one turn — same calculation.","A wheel of diameter 0.7 m rolls π × 0.7 ≈ 2.2 m per revolution.","Using diameter in 2πr, doubling the answer. Check which one the problem gave you."],
+  ["Area","A = πr². Radius 7: A = 49π ≈ 153.9 square units. Notice πr² versus 2πr — area squares the radius, circumference does not.","Pizza radius 15 cm: area = 225π ≈ 707 cm². A 30 cm pizza is four times a 15 cm one, not double.","Squaring π as well, or forgetting to square r. It is π × (r × r)."],
+  ["Parts of circles","A semicircle is half; a quarter circle is a quarter. Arc length and sector area are the same fraction of the full circumference and area.","A 90° sector of radius 6: area = ¼ × 36π = 9π ≈ 28.3.","Forgetting the straight edges in a semicircle’s perimeter: half the circumference plus the diameter."],
+ ],
+ tip:"A 16-inch pizza has more area than two 12-inch pizzas. Area grows with the square of the radius — the larger pizza is rather better value than it looks.",
+ quiz:[
+  ["Circumference of a circle with radius 5? (Use π ≈ 3.14)",["15.7","31.4","78.5","25"],1,"2 × 3.14 × 5 = 31.4."],
+  ["Area of a circle with diameter 10? (π ≈ 3.14)",["314","31.4","78.5","157"],2,"Radius 5, so π × 25 = 78.5."],
+ ]},
+{id:"volume",trail:"geometry",title:"Volume & Surface Area",desc:"Boxes, cylinders, prisms — how much fits inside, and how much wrapping it takes.",mins:8,
+ intro:"Volume measures space inside, in cubic units. For anything with a constant cross-section, volume is simply area of the base times height.",
+ blocks:[
+  ["Boxes and prisms","Box: length × width × height. Triangular prism: area of triangle × length. Find the cross-section, multiply by how far it stretches.","Box 5 × 3 × 4 = 60 cubic units. Tank 2 m × 1 m × 0.5 m holds 1 m³ = 1,000 litres.","Multiplying three lengths for shapes that are not boxes. Cross-section first, then stretch."],
+  ["Cylinders","Volume = πr²h: circle area times height. Radius 3, height 10: 90π ≈ 282.7. A can, a pipe, a silo — all cylinders.","A mug radius 4 cm, height 9 cm: 144π ≈ 452 cm³, roughly 452 ml.","Using diameter as radius — that quadruples the volume. Halve it first."],
+  ["Surface area","Add up every face. A box 5 × 3 × 4: faces come in pairs — 2(15 + 20 + 12) = 94 square units. It is the wrapping paper question.","Cube side 6: 6 faces × 36 = 216 square units.","Forgetting the bottom face, or counting it when the box is open-topped. Read what is being covered."],
+ ],
+ tip:"One cubic metre of water weighs a tonne. Volume questions about tanks and pools are secretly weight questions too — mind how you fill them.",
+ quiz:[
+  ["Volume of a box 6 × 4 × 5?",["60","120","100","94"],1,"6 × 4 × 5 = 120."],
+  ["Cylinder radius 2, height 7. Volume in terms of π?",["14π","28π","56π","7π"],1,"π × 2² × 7 = 28π."],
+ ]},
+{id:"transformations",trail:"geometry",title:"Transformations & Coordinates",desc:"Translations, reflections, rotations, enlargements — and plotting points.",mins:7,
+ intro:"Transformations move shapes without (usually) changing them. Coordinates pin points down: across first, then up — along the corridor, then up the stairs.",
+ blocks:[
+  ["Coordinates and midpoints","Point (3, −2) is 3 across, 2 down. The midpoint of (2, 4) and (6, 10) is the average of each: (4, 7). Distance between points is Pythagoras in disguise.","Distance from (0,0) to (3,4) is 5 — the 3-4-5 triangle again.","Swapping x and y. Across first, always: (x, y)."],
+  ["Slide, flip, turn","Translation slides by a vector; reflection flips in a mirror line; rotation turns about a centre by an angle and direction. All three preserve size and shape — they are congruent moves.","Reflect (2, 3) in the y-axis → (−2, 3). In the x-axis → (2, −3).","Describing a rotation without its centre. “Turn 90°” is incomplete — about which point?"],
+  ["Enlargement and scale","Enlarging by scale factor 3 triples every length, multiplies area by 9, and volume by 27. Scale factor ½ shrinks. The centre of enlargement decides where it lands.","A photo enlarged ×2 has 4 times the area — and needs 4 times the ink.","Assuming area scales like length. It scales with the square; volume with the cube."],
+ ],
+ tip:"Chess, maps, spreadsheets, phone screens — coordinates run the modern world. Across, then up. You have been doing it for years.",
+ quiz:[
+  ["Midpoint of (1, 3) and (7, 9)?",["(4, 6)","(3, 4)","(8, 12)","(4, 12)"],0,"Average each coordinate: (8/2, 12/2) = (4, 6)."],
+  ["A shape is enlarged by scale factor 4. Its area multiplies by…",["4","8","16","64"],2,"Area scales with the square: 4² = 16."],
+ ]},
+/* ---------- TRAIL 6 ---------- */
+{id:"functions",trail:"functions",title:"What Is a Function?",desc:"Input-output machines, function notation, domain and range.",mins:8,
+ intro:"A function is a machine: put a number in, get exactly one number out. f(x) = 2x + 3 means “double it and add three”. Most of later maths is the study of these machines.",
+ blocks:[
+  ["Function notation","f(4) means the output when x = 4. For f(x) = x² − 1, f(4) = 15 and f(−4) = 15 too. The letter f is just the machine’s name; g and h are other machines.","If g(x) = 3x − 2, then g(5) = 13 and g(0) = −2.","Reading f(x) as f times x. It is not multiplication — it is “f of x”, the output for input x."],
+  ["Domain and range","Domain: allowed inputs. Range: outputs that actually occur. For f(x) = √x, domain is x ≥ 0; for f(x) = x², range is y ≥ 0 because squares are never negative.","f(x) = 1/(x − 2): domain excludes x = 2, where division by zero lurks.","Forgetting restrictions from square roots and denominators — the two usual suspects."],
+  ["Inverse functions","The inverse undoes the machine: if f doubles and adds 3, f⁻¹ subtracts 3 and halves. Swap x and y, then rearrange. Graphically, reflect in the line y = x.","f(x) = 2x + 3 → f⁻¹(x) = (x − 3)/2.","Reading f⁻¹ as 1/f. The −1 means inverse function, not reciprocal."],
+ ],
+ tip:"A vending machine is a function: press B4, get crisps — one output per input. A machine that sometimes gives crisps and sometimes chocolate for B4 is not a function, and rather annoying.",
+ quiz:[
+  ["If f(x) = x² + 2x, what is f(3)?",["9","15","21","11"],1,"9 + 6 = 15."],
+  ["What is the domain of f(x) = 1/(x + 5)?",["All x","x ≠ 5","x ≠ −5","x > 0"],2,"The denominator is zero when x = −5, so that input is excluded."],
+ ]},
+{id:"exp-log",trail:"functions",title:"Exponential & Logarithm Functions",desc:"Growth that multiplies, and logarithms as the undo button.",mins:9,
+ intro:"Exponential functions multiply by the same factor each step — populations, interest, radioactive decay. Logarithms answer the reverse question: what power gives this?",
+ blocks:[
+  ["Exponential growth and decay","f(x) = 3·2ˣ doubles each step: 3, 6, 12, 24… Decay multiplies by a fraction: 100·(½)ˣ halves each step — that is half-life. The base decides growth (above 1) or decay (below 1).","£1,000 at 5% yearly: 1000 × 1.05¹⁰ ≈ £1,629 after ten years.","Treating exponential growth as linear. Doubling feels slow, then suddenly is not — ask anyone who has seen compound interest."],
+  ["Logarithms undo powers","log₁₀(1000) = 3 because 10³ = 1000. log₂(32) = 5 because 2⁵ = 32. The natural log, ln, uses base e ≈ 2.718, calculus’s favourite number.","ln(e⁴) = 4, and e^(ln 7) = 7. They cancel.","Thinking log is a number you multiply by. It is a question: “what power?”"],
+  ["Log rules","log(ab) = log a + log b; log(a/b) = log a − log b; log(aⁿ) = n·log a. These turn multiplication into addition — historically, how big calculations were done before calculators.","log₂(8 × 4) = log₂8 + log₂4 = 3 + 2 = 5. Indeed 32 = 2⁵.","Writing log(a + b) = log a + log b. False. The rule is for products, not sums."],
+ ],
+ tip:"The Richter scale, decibels, pH — all logarithms, because nature’s ranges are too wide for plain numbers. Each step is ten times the last.",
+ quiz:[
+  ["What is log₂(64)?",["5","6","8","32"],1,"2⁶ = 64, so the log is 6."],
+  ["A culture doubles hourly from 50 cells. After 4 hours?",["200","400","800","250"],2,"50 × 2⁴ = 50 × 16 = 800."],
+ ]},
+{id:"trig-ratios",trail:"functions",title:"Trigonometry: Sine, Cosine, Tangent",desc:"SOH CAH TOA, finding missing sides and angles in right triangles.",mins:9,
+ intro:"Trigonometry links angles to side ratios in right triangles. Three ratios — sine, cosine, tangent — and every right triangle becomes solvable from two facts.",
+ blocks:[
+  ["SOH CAH TOA","Sin = Opposite/Hypotenuse, Cos = Adjacent/Hypotenuse, Tan = Opposite/Adjacent — relative to the angle you are using. Label the sides from the angle’s point of view first.","Angle 30°, hypotenuse 10: opposite = 10 × sin30° = 10 × 0.5 = 5.","Labelling opposite and adjacent from the wrong angle. They swap when you switch corners; hypotenuse never changes."],
+  ["Finding a side","Choose the ratio containing the side you know and the side you want, then rearrange. Known adjacent 8, angle 40°, want opposite: tan40° = opp/8, so opp = 8·tan40° ≈ 6.7.","Hypotenuse 20, angle 60°: adjacent = 20·cos60° = 10.","Using degrees on a calculator set to radians (or the reverse). Check the mode — a classic silent error."],
+  ["Finding an angle","Use the inverse: if sin θ = 0.5, then θ = sin⁻¹(0.5) = 30°. Sides 3 opposite, 4 adjacent: tan θ = 3/4, θ ≈ 36.9°.","Opposite 5, hypotenuse 13: sin θ = 5/13, θ ≈ 22.6°.","Dividing the wrong way and getting a ratio above 1 for sine or cosine — impossible, and a sign to recheck."],
+ ],
+ tip:"Surveyors measure mountains with trigonometry and a theodolite — one angle, one distance, and the height falls out. Rather clever, and older than the pyramids’ paintwork.",
+ quiz:[
+  ["In a right triangle, angle 45°, hypotenuse 10. Opposite side?",["5","About 7.1","10","About 14.1"],1,"10 × sin45° ≈ 10 × 0.707 = 7.1."],
+  ["tan θ = 1. What is θ (acute)?",["30°","45°","60°","90°"],1,"Opposite equals adjacent at 45°."],
+ ]},
+{id:"unit-circle",trail:"functions",title:"The Unit Circle",desc:"Sine and cosine for every angle, radians, and the special values.",mins:9,
+ intro:"The unit circle — radius 1, centred at the origin — extends sine and cosine beyond right triangles to every angle, positive, negative, and beyond 360°.",
+ blocks:[
+  ["Coordinates are cos and sin","A point at angle θ on the unit circle has coordinates (cos θ, sin θ). At 0°: (1, 0). At 90°: (0, 1). At 180°: (−1, 0). The signs in each quadrant follow from the coordinates.","At 270° the point is (0, −1), so cos270° = 0 and sin270° = −1.","Memorising quadrant signs as a chant without the picture. The coordinates explain everything."],
+  ["Radians","A radian measures angle by arc length: full circle 2π radians = 360°, so π radians = 180°. Calculus insists on radians — derivatives of sin and cos only behave nicely in radians.","60° = π/3 radians. 45° = π/4. 30° = π/6.","Mixing degrees into calculus formulas. If it is calculus, it is radians unless stated otherwise."],
+  ["Special values","sin30° = ½, cos30° = √3/2, sin45° = cos45° = √2/2, sin60° = √3/2, cos60° = ½. These five come from two humble triangles and appear everywhere.","tan60° = sin60/cos60 = √3.","Reaching for a calculator for sin 30°. The special values are worth knowing by heart."],
+ ],
+ tip:"sin²θ + cos²θ = 1 is just Pythagoras on the unit circle — x² + y² = 1 with x = cos θ, y = sin θ. The most famous identity is an old friend in new clothes.",
+ quiz:[
+  ["What is cos 180°?",["0","1","−1","½"],2,"The point is (−1, 0), so cosine is −1."],
+  ["Convert 90° to radians.",["π/4","π/2","π","2π"],1,"180° = π, so 90° = π/2."],
+ ]},
+{id:"trig-graphs",trail:"functions",title:"Trig Graphs & Identities",desc:"Waves, amplitude and period, and identities that simplify the mess.",mins:9,
+ intro:"Sine and cosine draw waves — the shape of tides, sound, light, and alternating current. Amplitude is height, period is wavelength, and identities let you rewrite them at will.",
+ blocks:[
+  ["Waves: amplitude and period","y = 3 sin(2x) has amplitude 3 and period π (since sin completes a cycle in 2π, doubling x halves the period). y = sin x + 2 shifts the wave up 2.","y = 5 cos(x) swings between −5 and 5, period 2π.","Confusing amplitude with period. Amplitude is vertical stretch; the coefficient of x controls horizontal squeeze."],
+  ["Key identities","sin²θ + cos²θ = 1. tan θ = sin θ / cos θ. Double-angle: sin2θ = 2 sinθ cosθ, and cos2θ = cos²θ − sin²θ. These convert between forms to make equations solvable.","If sin θ = 3/5 (acute), cos θ = 4/5 by the identity: cos² = 1 − 9/25 = 16/25.","Using identities to “prove” things by assuming the conclusion. Work one side into the other."],
+  ["Solving trig equations","sin x = ½ has solutions 30°, 150°, and every 360° beyond. The wave crosses a level twice per cycle — always hunt for the second solution in the range.","cos x = 0 for x in [0°, 360°): x = 90° and 270°.","Reporting only the calculator’s inverse answer. The graph shows the others."],
+ ],
+ tip:"Every musical note is a sine wave; chords are sums of them. Trigonometry is quite literally the mathematics of harmony. Page would approve.",
+ quiz:[
+  ["Amplitude of y = 4 sin(3x)?",["3","4","12","2π/3"],1,"The 4 multiplies the wave’s height: amplitude 4."],
+  ["If cos θ = 5/13 (acute), sin θ = ?",["12/13","5/12","8/13","13/5"],0,"sin² = 1 − 25/169 = 144/169, so sin θ = 12/13."],
+ ]},
+/* ---------- TRAIL 7 ---------- */
+{id:"sequences",trail:"precalc",title:"Sequences & Series",desc:"Arithmetic and geometric patterns, nth terms, and adding them up.",mins:9,
+ intro:"A sequence is a list with a rule. Arithmetic sequences add the same amount each step; geometric ones multiply. A series is what you get when you add the list up.",
+ blocks:[
+  ["Arithmetic sequences","3, 7, 11, 15… adds 4 each time. nth term: a + (n−1)d, where a is the first term and d the difference. Here: 3 + (n−1)4 = 4n − 1.","10th term of 5, 9, 13…: 5 + 9×4 = 41.","Using a + nd instead of a + (n−1)d. The first term has had zero steps added."],
+  ["Geometric sequences","2, 6, 18, 54… multiplies by 3. nth term: a·rⁿ⁻¹. Here 2·3ⁿ⁻¹. Growth is exponential — this is the discrete cousin of the exponential function.","5th term of 100, 50, 25…: 100 × (½)⁴ = 6.25.","Confusing difference with ratio. Check: are we adding or multiplying to get the next term?"],
+  ["Summing series","Arithmetic sum: n/2 × (first + last) — Gauss pairing 1+100, 2+99… Geometric sum: a(rⁿ − 1)/(r − 1). Infinite geometric series with |r| < 1 settle to a/(1 − r).","1 + 2 + … + 100 = 50 × 101 = 5,050. And 1 + ½ + ¼ + … = 2.","Summing an infinite series whose ratio is 1 or more — it runs away to infinity and has no finite sum."],
+ ],
+ tip:"Young Gauss reportedly summed 1 to 100 in moments by pairing ends. Teachers have been setting it ever since, hoping for another Gauss. The pairing trick is the real lesson.",
+ quiz:[
+  ["Next term: 4, 9, 14, 19, …",["23","24","25","29"],1,"Adding 5 each time: 19 + 5 = 24."],
+  ["Sum of 1 + 3 + 5 + … + 19 (ten terms)?",["90","100","110","95"],1,"10/2 × (1 + 19) = 5 × 20 = 100."],
+ ]},
+{id:"conics-vectors",trail:"precalc",title:"Conics & Vectors",desc:"Circles, parabolas, ellipses — and arrows that carry direction.",mins:9,
+ intro:"Slice a cone at different angles and you get circles, ellipses, parabolas, and hyperbolas — the paths of planets and projectiles. Vectors, meanwhile, are quantities with direction: wind, velocity, force.",
+ blocks:[
+  ["Conic sections","Circle: x² + y² = r². Parabola: y = ax², the path of a thrown ball. Ellipse: x²/a² + y²/b² = 1, the orbit of a planet. Hyperbola: x²/a² − y²/b² = 1.","x² + y² = 25 is a circle radius 5. (x−2)² + (y+3)² = 16: centre (2, −3), radius 4.","Reading the centre signs backwards: (x − 2)² means centre x = +2."],
+  ["Vectors as arrows","Vector (3, 4) means 3 across, 4 up; its length is √(9+16) = 5. Add vectors component-wise: (3,4) + (1,−2) = (4,2). Scalar multiplication stretches: 2(3,4) = (6,8).","A boat heading (4, 0) in a current (0, 3) actually travels (4, 3), speed 5.","Adding magnitudes instead of components. Direction matters — that is the whole point of vectors."],
+  ["Dot product","(a,b)·(c,d) = ac + bd. It equals |u||v|cos θ, so perpendicular vectors have dot product zero. It measures how much two vectors point the same way.","(2,3)·(4,−1) = 8 − 3 = 5. (1,2)·(2,−1) = 0, so they are perpendicular.","Expecting the dot product to be a vector. It is a single number — hence “scalar product”."],
+ ],
+ tip:"GPS, game physics, weather maps — vectors everywhere. A forecast wind of “20 mph north-east” is a vector wearing a hat.",
+ quiz:[
+  ["Length of vector (6, 8)?",["10","14","48","100"],0,"√(36 + 64) = √100 = 10."],
+  ["(3, −2) + (1, 5) = ?",["(4, 3)","(2, 7)","(4, 7)","(3, 3)"],0,"Add components: (3+1, −2+5) = (4, 3)."],
+ ]},
+{id:"approaching-limits",trail:"precalc",title:"Approaching Limits",desc:"What values head toward, tables and graphs, and infinity behaving itself.",mins:8,
+ intro:"A limit asks: as x gets closer and closer to some value, what does f(x) approach? It is the doorway into calculus — everything after this builds on it.",
+ blocks:[
+  ["Approaching, not arriving","For f(x) = (x² − 1)/(x − 1), x = 1 is forbidden (0/0), but nearby values approach 2: at x = 1.1, f = 2.1; at 0.9, f = 1.9. The limit as x → 1 is 2, even though f(1) does not exist.","Simplify: (x²−1)/(x−1) = x + 1 for x ≠ 1, which plainly approaches 2.","Plugging in, getting 0/0, and declaring “no limit”. 0/0 means “dig deeper”, not “give up”."],
+  ["Limits at infinity","As x grows huge, 1/x shrinks to 0, and (3x² + 1)/(x² − 5) approaches 3 — the leading terms dominate. Horizontal asymptotes are limits at infinity drawn as lines.","As x → ∞, (5x + 2)/(x − 1) → 5.","Treating infinity as a number you can plug in. It is a direction of travel, not a destination."],
+  ["One-sided limits","Approach from the left or right; they may disagree. For f(x) = |x|/x, approaching 0 from the right gives 1, from the left −1. No single limit exists at 0.","Step functions jump: left and right limits differ at the jump.","Assuming both sides agree. Check each side when a graph jumps or breaks."],
+ ],
+ tip:"Zeno’s paradox — halving the distance forever — is a limit in a toga. Calculus finally answered him: infinite steps, finite total. Rather satisfying after 2,400 years.",
+ quiz:[
+  ["As x → 3, what does (x² − 9)/(x − 3) approach?",["0","3","6","Does not exist"],2,"It simplifies to x + 3, which approaches 6."],
+  ["As x → ∞, (4x² + 1)/(2x² − 3) approaches…",["0","2","4","∞"],1,"Leading terms: 4x²/2x² = 2."],
+ ]},
+/* ---------- TRAIL 8 ---------- */
+{id:"limits",trail:"calculus",title:"Limits & Continuity",desc:"The formal idea, limit laws, and what it means for a graph to have no breaks.",mins:9,
+ intro:"Calculus rests on limits. A function is continuous where you can draw it without lifting your pen — formally, where the limit equals the value.",
+ blocks:[
+  ["Limit laws","Limits respect arithmetic: the limit of a sum is the sum of limits, likewise products and quotients (denominator nonzero). Most limits are found by simplifying, then substituting.","lim x→2 (x² + 3x) = 4 + 6 = 10, by direct substitution.","Substituting blindly into 0/0 forms. Factor, cancel, or rationalise first — then substitute."],
+  ["Continuity","f is continuous at a point if f is defined there, the limit exists, and they agree. Polynomials are continuous everywhere; rational functions break where denominators vanish.","f(x) = 1/x is continuous everywhere except x = 0, where it is not defined.","Calling a function continuous at a point where it is not even defined. All three conditions, every time."],
+  ["Squeeze and special limits","lim x→0 (sin x)/x = 1, with x in radians — the squeezed little limit that makes trig derivatives work. Also lim x→0 (1 − cos x)/x = 0.","For small x, sin x ≈ x. At x = 0.1, sin x ≈ 0.0998. Remarkably close.","Using degrees in (sin x)/x. In degrees the limit is π/180, not 1. Radians, always."],
+ ],
+ tip:"Continuity is the mathematical version of “no surprises”. Bridges, budgets, and functions all behave better without sudden jumps.",
+ quiz:[
+  ["lim x→4 (x² − 16)/(x − 4) = ?",["0","4","8","16"],2,"Factor: (x−4)(x+4)/(x−4) = x + 4 → 8."],
+  ["Which function is discontinuous at x = 2?",["x² + 1","1/(x − 2)","sin x","3x − 5"],1,"Division by zero at x = 2 — undefined there."],
+ ]},
+{id:"derivative-idea",trail:"calculus",title:"The Derivative: Rate of Change",desc:"Slopes of curves, instantaneous speed, and the limit definition.",mins:9,
+ intro:"A derivative measures how fast something is changing at an instant — the slope of a curve at a point, your speedometer reading rather than your average speed.",
+ blocks:[
+  ["From average to instant","Average rate between two points is slope of the secant line. Shrink the interval toward zero and the secant becomes the tangent: that limiting slope is the derivative, written f′(x) or dy/dx.","A ball’s height h(t) = 20t − 5t². Average velocity from t=1 to t=2: (20 − 15)/1 = 5 m/s.","Confusing average rate over an interval with instantaneous rate at a point. The limit is what separates them."],
+  ["The definition","f′(x) = lim h→0 [f(x+h) − f(x)]/h. For f(x) = x², this gives f′(x) = 2x: at x = 3 the curve climbs with slope 6.","f(x) = x² at x = 1: slope 2. At x = 0: slope 0, the flat bottom of the parabola.","Forgetting the limit and leaving h in the answer. The derivative is what remains as h vanishes."],
+  ["Reading derivative graphs","Where f′ > 0, f rises; where f′ < 0, f falls; where f′ = 0, f levels off — peaks and valleys. The derivative graph narrates the original.","If f′ changes + to −, f has a local maximum there.","Reading f′ values as f values. The derivative tells slope, not height."],
+ ],
+ tip:"Your speedometer shows a derivative; your trip computer’s average speed does not. Calculus is the difference between the two, made precise.",
+ quiz:[
+  ["If f(x) = x², what is f′(5)?",["5","10","25","2"],1,"f′(x) = 2x, so f′(5) = 10."],
+  ["Where f′(x) is negative, f is…",["Increasing","Decreasing","Constant","At a maximum"],1,"Negative slope means the function is going down."],
+ ]},
+{id:"derivative-rules",trail:"calculus",title:"Derivative Rules",desc:"Power, product, quotient, and chain rules — the working toolkit.",mins:10,
+ intro:"Nobody uses the limit definition daily. These rules differentiate almost anything: powers, products, quotients, and compositions of functions.",
+ blocks:[
+  ["Power and basic rules","d/dx (xⁿ) = n·xⁿ⁻¹. Constants vanish; constant multiples ride along. d/dx (sin x) = cos x, d/dx (cos x) = −sin x, d/dx (eˣ) = eˣ, d/dx (ln x) = 1/x.","d/dx (3x⁴ − 5x + 7) = 12x³ − 5.","Leaving constants in: the derivative of 7 is 0, because a flat line has slope zero."],
+  ["Product and quotient rules","Product: (uv)′ = u′v + uv′. Quotient: (u/v)′ = (u′v − uv′)/v². Each factor takes a turn being differentiated.","d/dx (x²·sin x) = 2x·sin x + x²·cos x.","Differentiating a product as product of derivatives: (uv)′ ≠ u′v′. Both terms, every time."],
+  ["Chain rule","For compositions, differentiate outside, then multiply by derivative of inside: d/dx [sin(x²)] = cos(x²)·2x. Layers, peeled one at a time.","d/dx [(3x + 1)⁵] = 5(3x + 1)⁴ × 3 = 15(3x + 1)⁴.","Forgetting the inner derivative. The chain rule’s whole point is that extra factor."],
+ ],
+ tip:"eˣ is the function that is its own derivative — growth proportional to current size, exactly how populations and bank balances behave. Nature’s favourite, and mine.",
+ quiz:[
+  ["Derivative of 4x³ − 2x?",["12x² − 2","12x²","4x² − 2","12x³ − 2"],0,"Power rule term by term: 12x² − 2."],
+  ["Derivative of sin(5x)?",["cos(5x)","5cos(5x)","−5cos(5x)","5sin(5x)"],1,"Chain rule: cos(5x) × 5."],
+ ]},
+{id:"derivative-apps",trail:"calculus",title:"Using Derivatives",desc:"Optimisation, related rates, and finding peaks and valleys.",mins:9,
+ intro:"Derivatives earn their keep: biggest box, cheapest fence, fastest route. Where the derivative is zero, something is at its best or worst — that is optimisation.",
+ blocks:[
+  ["Critical points","Set f′ = 0 to find candidates for maxima and minima. Test the sign change or second derivative: f′′ > 0 means valley, f′′ < 0 means peak.","f(x) = x³ − 3x: f′ = 3x² − 3 = 0 at x = ±1. f′′ = 6x: peak at x = −1, valley at x = 1.","Assuming every f′ = 0 point is a peak or valley. f(x) = x³ levels at 0 but keeps climbing — check the sign change."],
+  ["Optimisation problems","Model the quantity, differentiate, solve f′ = 0, verify. Fencing 100 m on three sides of a rectangle against a wall: best is 25 m by 50 m, area 1,250 m².","Open box from 12×12 card, cutting squares x: volume x(12−2x)² is max at x = 2.","Forgetting the domain: the “best” x must be physically possible. Endpoints sometimes win."],
+  ["Related rates","Quantities changing together: a balloon inflating, a ladder sliding. Differentiate the relating equation with respect to time, using the chain rule.","Circle area A = πr²: dA/dt = 2πr·dr/dt. If r = 5 and dr/dt = 2, area grows at 20π per second.","Plugging numbers in before differentiating — that freezes variables that are still changing. Differentiate first, substitute after."],
+ ],
+ tip:"Companies optimise prices, airlines optimise routes, bees optimise honeycomb. Calculus is the mathematics of “best possible”, which is rather a grand thing to hold.",
+ quiz:[
+  ["f(x) = x² − 6x + 5 has its minimum at x = ?",["−3","3","6","5"],1,"f′ = 2x − 6 = 0 gives x = 3."],
+  ["If f′′(2) > 0 and f′(2) = 0, then at x = 2 f has…",["A maximum","A minimum","An inflection only","A discontinuity"],1,"Positive second derivative means curving upward — a valley."],
+ ]},
+{id:"integrals",trail:"calculus",title:"Integrals & Area",desc:"Accumulation, antiderivatives, and area under a curve.",mins:9,
+ intro:"Integration is accumulation: distance from speed, area under a curve, total from a rate. It is differentiation run backwards, plus a constant of mystery.",
+ blocks:[
+  ["Antiderivatives","∫ xⁿ dx = xⁿ⁺¹/(n+1) + C. The +C matters: many functions share a derivative, differing by a constant. ∫ cos x dx = sin x + C; ∫ eˣ dx = eˣ + C; ∫ 1/x dx = ln|x| + C.","∫ (3x² + 2x) dx = x³ + x² + C. Differentiate to check: 3x² + 2x. ✓","Forgetting +C in indefinite integrals. It is not decoration — it is all the other antiderivatives."],
+  ["Area under a curve","The definite integral ∫ from a to b of f(x) dx is signed area between curve and x-axis. Below-axis parts count negative. Rectangles approximating it — Riemann sums — become exact in the limit.","∫ from 0 to 2 of x² dx = [x³/3] from 0 to 2 = 8/3 ≈ 2.67.","Reporting negative area as physical area. If the question wants total area, split at crossings and take absolute values."],
+  ["Substitution","The chain rule backwards: spot a function and its derivative together, substitute u. ∫ 2x·cos(x²) dx: u = x², du = 2x dx, giving sin(x²) + C.","∫ 3(3x + 1)⁴ dx = (3x + 1)⁵/5 + C.","Substituting without converting dx. Every part of the integral must speak the new variable."],
+ ],
+ tip:"An odometer integrates speed; a bank balance integrates deposits minus withdrawals. Accumulation is everywhere once you look for it.",
+ quiz:[
+  ["∫ 6x² dx = ?",["2x³ + C","6x³ + C","12x + C","3x³ + C"],0,"6 × x³/3 = 2x³, plus C."],
+  ["∫ from 0 to 3 of 2x dx = ?",["6","9","12","3"],1,"[x²] from 0 to 3 = 9."],
+ ]},
+{id:"ftc",trail:"calculus",title:"The Fundamental Theorem & Beyond",desc:"How derivatives and integrals undo each other — and where maths goes next.",mins:9,
+ intro:"The Fundamental Theorem of Calculus ties the subject together: differentiation and integration are inverse operations. It is, quite possibly, the most useful theorem ever proved.",
+ blocks:[
+  ["The theorem","If F is an antiderivative of f, then ∫ from a to b of f(x) dx = F(b) − F(a). Area problems become antiderivative problems. Also, d/dx of ∫ from a to x of f(t) dt = f(x): accumulating then differentiating returns the original.","∫ from 1 to 4 of 3x² dx = [x³] from 1 to 4 = 64 − 1 = 63.","Evaluating F(a) − F(b) in the wrong order. Top limit minus bottom limit: F(b) − F(a)."],
+  ["Applications","Average value of f on [a, b] is 1/(b−a) ∫ f. Volumes of revolution: π ∫ [f(x)]² dx. Work, centre of mass, probability — integrals all the way down.","Average of x² on [0, 3]: (1/3) × 9 = 3.","Using the average of endpoints as the average value. For curves, integrate — that is the honest average."],
+  ["Where next","Series approximate functions with polynomials (Taylor series). Differential equations model change itself. Multivariable calculus handles surfaces and fields. The path continues — you are now equipped to walk it.","eˣ = 1 + x + x²/2 + x³/6 + … — a polynomial that never ends, exact everywhere.","Believing calculus is the end of maths. It is rather the beginning of the interesting part."],
+ ],
+ tip:"Newton and Leibniz argued bitterly over who invented calculus. Both, independently, which tells you the idea was ripe. Splendid things often arrive twice.",
+ quiz:[
+  ["∫ from 0 to 2 of 3x² dx = ?",["4","8","12","6"],1,"[x³] from 0 to 2 = 8."],
+  ["The Fundamental Theorem says integration and differentiation are…",["Unrelated","Inverse operations","Both only for polynomials","The same operation"],1,"Each undoes the other — that is the theorem’s heart."],
+ ]},
+/* ---------- TRAIL 9 ---------- */
+{id:"partial-derivatives",trail:"multivariable",title:"Functions of Two Variables & Partial Derivatives",desc:"Surfaces, contour curves, and differentiating while holding one variable still.",mins:10,
+ intro:"Most real quantities depend on more than one input: temperature on place and time, profit on price and advertising. A function f(x, y) takes two inputs and gives one output, and its graph is a surface rather than a curve.",
+ blocks:[
+  ["Surfaces and level curves","For f(x, y) = x² + y², the graph is a bowl opening upward. A level curve joins points where the output is constant, like contour lines on a map: f(x, y) = 25 is the circle x² + y² = 25, radius 5.","f(3, 4) = 3² + 4² = 25. The point (3, 4) lies on that level curve.","Swapping the inputs. In general f(x, y) and f(y, x) are different values — order matters, just as it does for coordinates."],
+  ["Partial derivatives: one variable at a time","The partial derivative ∂f/∂x measures how f changes as x changes while y is held fixed — slicing the surface in the x-direction. Differentiate with respect to x and treat y as an ordinary constant; then do the reverse for ∂f/∂y.","If f(x, y) = x²y + 3y, then ∂f/∂x = 2xy and ∂f/∂y = x² + 3. At (2, 5) those rates are 20 and 7.","Differentiating y as though it were a function of x. In a partial derivative, the other variable is held still on purpose."],
+  ["Second partials","Differentiate again to get f_xx, f_yy, and the mixed partials f_xy and f_yx. For well-behaved functions the mixed partials agree: the order of slicing does not matter.","For f(x, y) = x³y²: f_x = 3x²y², so f_xy = 6x²y. Also f_y = 2x³y, so f_yx = 6x²y. They match.","Assuming f_xy and f_xx mean the same thing. The subscripts record which variable you differentiated by, and in which order."],
+ ],
+ tip:"A contour map is partial derivatives in walking boots: close-together contours mean steep ground, and the steepest way up crosses them at right angles. Rather useful on a hillside, that.",
+ quiz:[
+  ["If f(x, y) = x²y + sin y, what is ∂f/∂x?",["2xy + cos y","2xy","x² + cos y","2x + sin y"],1,"Hold y fixed: x²y differentiates to 2xy, and sin y is constant with respect to x."],
+  ["If f(x, y) = x² − 3xy, what is f(2, −1)?",["−2","4","10","−10"],2,"f(2, −1) = 4 − 3(2)(−1) = 4 + 6 = 10."],
+ ]},
+{id:"gradient-directional",trail:"multivariable",title:"Gradients & Directional Derivatives",desc:"The direction of steepest ascent, rates in any direction, and tangent planes.",mins:10,
+ intro:"Partial derivatives tell you the slope east-west and north-south. The gradient packages them into one vector that points in the direction of steepest ascent — the way water would refuse to flow.",
+ blocks:[
+  ["The gradient vector","The gradient ∇f is the vector of partial derivatives, (∂f/∂x, ∂f/∂y). It points uphill in the steepest direction, and its length is that steepest rate of increase. It is also perpendicular to the level curve through the point.","For f(x, y) = x² + y² at (3, 4), ∇f = (6, 8). Its length is 10, so the steepest climb there rises at rate 10 per unit distance.","Reading ∇f as a single number. It is a vector: it carries both a direction and a rate."],
+  ["Directional derivatives","The rate of change in a unit direction u is D_u f = ∇f · u. East, west, or diagonally — the dot product picks out the component of the gradient along your chosen direction.","For f(x, y) = xy at (2, 3), ∇f = (3, 2). In the diagonal direction u = (1/√2, 1/√2), the rate is 3/√2 + 2/√2 = 5/√2.","Forgetting to make u a unit vector. If your direction is (1, 1), divide by √2 first, or the rate comes out too big."],
+  ["Tangent planes and linear approximation","Near a point, a surface is well approximated by its tangent plane: z ≈ f(a, b) + f_x(a, b)(x − a) + f_y(a, b)(y − b). It is the tangent line idea, promoted to surfaces.","For f(x, y) = x² + y² near (1, 2): f ≈ 5 + 2(x − 1) + 4(y − 2). So f(1.1, 1.9) ≈ 5 + 0.2 − 0.4 = 4.8, close to the true 4.82.","Trusting the approximation far from the point. Tangent planes are local maps — splendid nearby, misleading at a distance."],
+ ],
+ tip:"If you ever need the fastest way up a hill, follow the gradient; the fastest way down is exactly opposite. Rivers have known this for ages, mind you.",
+ quiz:[
+  ["If f(x, y) = x²y, what is ∇f at (2, 3)?",["(12, 4)","(4, 12)","(6, 4)","(12, 6)"],0,"f_x = 2xy = 12 and f_y = x² = 4, so ∇f = (12, 4)."],
+  ["If ∇f = (3, 4) at a point, what is the rate of change in the direction u = (1, 0)?",["4","5","3","7"],2,"D_u f = ∇f · u = 3(1) + 4(0) = 3."],
+ ]},
+{id:"double-integrals",trail:"multivariable",title:"Double Integrals & Area",desc:"Integrating over regions, iterated integrals, and volume under a surface.",mins:10,
+ intro:"A single integral accumulates along a line; a double integral accumulates over a region. It can give area, volume under a surface, mass of a plate, or an average value — all by adding up tiny pieces.",
+ blocks:[
+  ["Iterated integrals","Over a rectangle, integrate one variable at a time, treating the other as a constant. The inner integral produces a function of the outer variable, which you then integrate as usual.","∫ from x=0 to 1 of ∫ from y=0 to 2 of (x + y) dy dx: the inner integral is 2x + 2, and integrating that from 0 to 1 gives 3.","Trying to integrate both variables at once. One at a time, inside out — that is the whole method."],
+  ["Regions that are not rectangles","When a region has a slanted or curved edge, the inner limits become functions. For the triangle 0 ≤ x ≤ 1, 0 ≤ y ≤ x, each vertical slice runs from y = 0 up to the line y = x.","The area of that triangle is ∫ from 0 to 1 of ∫ from 0 to x of 1 dy dx = ∫ from 0 to 1 of x dx = ½.","Swapping the order of integration without redrawing the region. The new limits must describe the same region, slice by slice."],
+  ["Volume and average value","If f(x, y) ≥ 0, the double integral of f over a region is the volume under the surface. Divide by the region’s area and you get the average value of f over the region.","The average of f(x, y) = x over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 3: the integral is 6, the area is 6, so the average is 1.","Reporting a signed integral as volume when part of the surface dips below zero. Below-axis parts subtract, just as with single integrals."],
+ ],
+ tip:"Think of it as slicing a loaf: integrate along each slice, then add the slices. Every double integral is that idea with better notation.",
+ quiz:[
+  ["What is the double integral of 3 over the rectangle 0 ≤ x ≤ 1, 0 ≤ y ≤ 2?",["3","5","6","12"],2,"A constant 3 over a region of area 2 gives 3 × 2 = 6."],
+  ["What is ∫ from y=0 to 2 of (x + y) dy, treating x as constant?",["2x + 2","x + 2","2x + 4","x² + 2"],0,"[xy + y²/2] from y=0 to 2 = 2x + 2."],
+ ]},
+{id:"multivariable-optimisation",trail:"multivariable",title:"Optimisation & Lagrange Multipliers",desc:"Critical points on surfaces, the second derivative test, and constrained maxima.",mins:10,
+ intro:"Optimisation with two variables finds peaks, valleys, and saddle points on a surface — and, with Lagrange multipliers, the best point along a constraint such as a budget or a fence line.",
+ blocks:[
+  ["Critical points","Candidates for maxima and minima occur where both partial derivatives are zero (or undefined). Solve f_x = 0 and f_y = 0 together.","For f(x, y) = x² + y² − 4x + 6y: f_x = 2x − 4 and f_y = 2y + 6, so the critical point is (2, −3), where f = −13.","Setting only one partial derivative to zero. A peak must be level in every direction, not just one."],
+  ["The second derivative test","Compute D = f_xx·f_yy − (f_xy)² at the critical point. If D > 0 and f_xx > 0 it is a minimum; D > 0 and f_xx < 0, a maximum; D < 0, a saddle point; D = 0, the test is silent.","For f(x, y) = x² − y² at (0, 0): D = (2)(−2) − 0 = −4, so it is a saddle — up in one direction, down in the other.","Concluding maximum or minimum from D > 0 alone. You still need the sign of f_xx to tell peak from valley."],
+  ["Lagrange multipliers","To optimise f subject to a constraint g(x, y) = c, solve ∇f = λ∇g together with the constraint. At the best point on the constraint curve, the level curve of f just touches it, so their gradients line up.","Maximise f(x, y) = xy subject to x + y = 10. Then y = λ and x = λ, so x = y = 5 and the maximum value is 25.","Treating λ as the answer. λ is a helper; the answer is the point (x, y) and the value of f there. Check boundary behaviour too."],
+ ],
+ tip:"A saddle point is a mountain pass: the highest point on the low road and the lowest point on the high ridge, all at once. Splendidly contrary, nature.",
+ quiz:[
+  ["Where is the critical point of f(x, y) = x² + y² + 2x?",["(1, 0)","(−1, 0)","(0, 0)","(−2, 0)"],1,"f_x = 2x + 2 = 0 gives x = −1, and f_y = 2y = 0 gives y = 0."],
+  ["At a critical point, D = f_xx·f_yy − (f_xy)² is negative. The point is…",["A maximum","A minimum","A saddle point","Impossible to classify at all"],2,"D < 0 means the surface curves up one way and down another: a saddle."],
+ ]},
+{id:"vector-fields",trail:"multivariable",title:"Vector Fields, Divergence & Curl",desc:"Fields that assign a vector to every point, work along paths, sources and swirls.",mins:10,
+ intro:"A vector field attaches an arrow to every point in space — wind on a weather map, water in a river, force around a magnet. Calculus on fields measures flow, work, and rotation.",
+ blocks:[
+  ["Reading a vector field","A field F(x, y) = (P(x, y), Q(x, y)) gives the x- and y-components of the arrow at each point. F(x, y) = (−y, x) swirls anticlockwise around the origin: at (1, 0) it points up, at (0, 1) it points left.","For F(x, y) = (x, y), the arrow at (3, 4) is (3, 4) — pointing straight away from the origin, length 5.","Confusing the point with the arrow. (3, 4) is where you are; F(3, 4) is which way the field pushes there."],
+  ["Line integrals and work","The line integral ∫ F · dr adds up the component of the field along a path — physically, the work done by a force. Reversing the path reverses the sign.","A constant force F = (2, 0) pushing along the straight path from (0, 0) to (3, 4) does work (2, 0) · (3, 4) = 6.","Assuming the path never matters. For many fields it does; only special conservative fields give the same work along every route."],
+  ["Divergence and curl","Divergence, ∂P/∂x + ∂Q/∂y, measures net outflow: positive at a source, negative at a sink. The (planar) curl, ∂Q/∂x − ∂P/∂y, measures local rotation. Green’s theorem ties circulation around a boundary to the curl inside it.","F = (x, y) has divergence 2 and curl 0: pure outflow. F = (−y, x) has divergence 0 and curl 2: pure swirl.","Expecting divergence to be a vector. It is a single number at each point — how much is flowing out, net."],
+ ],
+ tip:"Weather maps are vector fields with better graphics. Divergence is air piling up or spreading out; curl is the beginnings of a whirl. Tally checks both before flying, naturally.",
+ quiz:[
+  ["What is the divergence of F(x, y) = (x², 3y)?",["2x + 3","2x","x² + 3","5"],0,"∂P/∂x = 2x and ∂Q/∂y = 3, so the divergence is 2x + 3."],
+  ["What is the planar curl ∂Q/∂x − ∂P/∂y of F(x, y) = (0, x)?",["0","−1","1","x"],2,"∂Q/∂x = 1 and ∂P/∂y = 0, so the curl is 1."],
+ ]},
+/* ---------- TRAIL 10 ---------- */
+{id:"matrices",trail:"linear-algebra",title:"Matrices & Matrix Multiplication",desc:"Arrays of numbers, dimensions, and multiplying rows by columns.",mins:9,
+ intro:"A matrix is a rectangular array of numbers — and, more importantly, a machine that transforms vectors and encodes systems of equations. Linear algebra is the study of these machines.",
+ blocks:[
+  ["Anatomy of a matrix","A matrix has rows across and columns down; its size is rows × columns. In A = [[2, 1], [0, 3]], the entry in row 1, column 2 is 1. Matrices of the same size can be added entry by entry, and any matrix can be scaled by a number.","2 × [[1, −2], [3, 0]] = [[2, −4], [6, 0]]. Every entry doubles.","Reading size as columns × rows. It is always rows first: a 2 × 3 matrix has 2 rows and 3 columns."],
+  ["Multiplying matrices","To multiply AB, dot each row of A with each column of B. The inner dimensions must match: a 2 × 3 times a 3 × 4 gives a 2 × 4. Order matters — AB and BA are usually different, and one may not even exist.","[[1, 2], [3, 4]] × [[5, 6], [7, 8]] = [[19, 22], [43, 50]]. Top-left: 1×5 + 2×7 = 19.","Multiplying entry by entry. Matrix multiplication is rows dotted with columns — that is what makes it represent composed transformations."],
+  ["Matrices as transformations and systems","Multiplying a matrix by a vector transforms the vector: rotating, stretching, or reflecting it. The identity matrix I leaves every vector unchanged, playing the role of the number 1. A system of equations can be written compactly as Ax = b.","[[2, 1], [1, −1]] × [x, y] = [5, 1] is the system 2x + y = 5 and x − y = 1.","Assuming you can divide by a matrix. There is no matrix division — instead, some matrices have inverses, which is a later lesson."],
+ ],
+ tip:"Matrix multiplication does not commute for the same reason socks and shoes do not: order matters. Rotate then stretch is not stretch then rotate, mind you.",
+ quiz:[
+  ["What is [[2, 0], [1, 3]] × [4, 5]?",["[8, 19]","[8, 15]","[6, 8]","[8, 23]"],0,"Top: 2×4 + 0×5 = 8. Bottom: 1×4 + 3×5 = 19."],
+  ["A 2 × 3 matrix times a 3 × 4 matrix gives a matrix of what size?",["3 × 3","2 × 4","6 × 12","It cannot be done"],1,"Inner dimensions (3 and 3) match; the result takes the outer dimensions, 2 × 4."],
+ ]},
+{id:"gaussian-elimination",trail:"linear-algebra",title:"Systems & Gaussian Elimination",desc:"Row operations, echelon form, and telling unique, none, and infinite apart.",mins:10,
+ intro:"Gaussian elimination solves systems of any size by tidying them into a staircase shape. It is the method computers use, scaled up to thousands of equations.",
+ blocks:[
+  ["The augmented matrix","Write the coefficients and constants in one array, dropping the variables. Three row operations keep the solutions unchanged: swap two rows, multiply a row by a nonzero number, or add a multiple of one row to another.","x + y = 5 and x − y = 1 become the augmented matrix [[1, 1 | 5], [1, −1 | 1]].","Multiplying a row by zero. That erases an equation and changes the problem — scaling must be by a nonzero number."],
+  ["Eliminate, then back-substitute","Use row operations to clear below the diagonal, making a staircase, then solve from the bottom up. Each leading 1 (a pivot) pins down one variable.","2x + y = 7 and x − y = 2: adding the equations gives 3x = 9, so x = 3, and then y = 1.","Doing arithmetic on the constants but forgetting the coefficients, or the reverse. A row operation applies to the whole row."],
+  ["Unique, none, or infinitely many","A pivot in every variable column means one solution. A row reading 0 = 5 means no solution — the equations contradict each other. A variable with no pivot is free, giving infinitely many solutions described in terms of it.","x + y = 3 with 2x + 2y = 6 is the same line twice: infinitely many solutions. x + y = 3 with x + y = 4 never meet: none.","Declaring infinitely many solutions just because there are more variables than equations. Contradiction can still make it none — check for 0 = nonzero rows."],
+ ],
+ tip:"Keep the columns aligned and the arithmetic honest, and elimination is just bookkeeping. Splendidly dull, right up until it solves a thousand equations at once.",
+ quiz:[
+  ["Solve x + 2y = 7 and x − y = 1.",["x = 3, y = 2","x = 5, y = 1","x = 1, y = 3","x = 4, y = 2"],0,"Subtracting gives 3y = 6, so y = 2 and x = 3."],
+  ["During elimination you reach a row [0, 0 | 5]. That means…",["x = 5","Infinitely many solutions","No solution","y = 5"],2,"The row says 0 = 5, a contradiction, so the system has no solution."],
+ ]},
+{id:"determinants-inverses",trail:"linear-algebra",title:"Determinants & Inverse Matrices",desc:"Area scaling, when a matrix can be undone, and solving Ax = b.",mins:10,
+ intro:"The determinant of a matrix is a single number with a geometric meaning: how much the transformation scales area (or volume), and whether it flips orientation. It also decides whether the matrix can be undone.",
+ blocks:[
+  ["The 2 × 2 determinant","For [[a, b], [c, d]], the determinant is ad − bc. Its absolute value is the area-scaling factor; a negative sign means the transformation flips orientation, like a mirror.","det [[3, 1], [2, 4]] = 3×4 − 1×2 = 10. Areas grow tenfold under this transformation.","Computing ad + bc. It is a difference: main diagonal product minus the other diagonal product."],
+  ["Inverse matrices","A matrix has an inverse A⁻¹ exactly when its determinant is nonzero. For 2 × 2: A⁻¹ = 1/(ad − bc) × [[d, −b], [−c, a]] — swap the diagonal, negate the others, divide by the determinant.","A = [[2, 1], [1, 1]] has determinant 1, so A⁻¹ = [[1, −1], [−1, 2]]. Check: A × A⁻¹ = I.","Taking reciprocals of the entries. The inverse is a whole new matrix, not 1 over each number."],
+  ["Solving with inverses","If Ax = b and A⁻¹ exists, then x = A⁻¹b — one solution, guaranteed. Useful rules: det(AB) = det(A)·det(B), and (AB)⁻¹ = B⁻¹A⁻¹, reversing the order like undoing socks and shoes.","With A as above and b = [5, 3]: x = [[1, −1], [−1, 2]] × [5, 3] = [2, 1].","Trying to invert a matrix with determinant zero. It flattens space onto a line or plane, and flattened information cannot be unflattened."],
+ ],
+ tip:"Determinant zero is the sound of a dimension collapsing. Everything the matrix touches ends up squashed flat — no way back, rather like sitting on a cake.",
+ quiz:[
+  ["What is det [[5, 2], [3, 4]]?",["26","14","20","7"],1,"5×4 − 2×3 = 20 − 6 = 14."],
+  ["If det A = 0, then Ax = b…",["Always has exactly one solution","Has no unique solution","Always has infinitely many solutions","Cannot be written down"],1,"A is not invertible, so there is no unique solution — depending on b, there may be none or infinitely many."],
+ ]},
+{id:"span-basis",trail:"linear-algebra",title:"Span, Basis & Dimension",desc:"Linear combinations, independence, and coordinates in a chosen basis.",mins:10,
+ intro:"Vector spaces are sets of vectors you can add and scale freely. A basis is a minimal set of directions that reaches everywhere — the coordinate system you choose to describe the space.",
+ blocks:[
+  ["Linear combinations and span","A linear combination scales vectors and adds them: 3u − 2v, say. The span of a set of vectors is everything reachable this way. One nonzero vector spans a line; two non-parallel vectors span the whole plane.","3(1, 2) − 2(0, 1) = (3, 4). So (3, 4) is in the span of (1, 2) and (0, 1).","Thinking span means just adding the vectors once. Any scaling, including fractions and negatives, is allowed."],
+  ["Linear independence","Vectors are linearly independent if none is a combination of the others — equivalently, the only combination giving the zero vector uses all-zero coefficients. (1, 2) and (2, 4) are dependent: the second is twice the first.","(1, 0) and (1, 1) are independent: no multiple of one gives the other.","Calling vectors dependent merely because they look similar. Check whether one is actually a combination of the others."],
+  ["Basis and dimension","A basis is a set that is independent and spans the space. Every vector then has exactly one set of coordinates in that basis. The dimension is the number of basis vectors: the plane has dimension 2, ordinary space dimension 3.","In the basis {(1, 1), (1, 0)}, the vector (5, 3) = 3(1, 1) + 2(1, 0), so its coordinates are (3, 2).","Assuming a spanning set is automatically a basis. If it has redundant vectors, coordinates are not unique — independence is required too."],
+ ],
+ tip:"North and east form a basis for giving directions on a map. Add north-east as a third direction and you have redundancy — true, but no longer a basis.",
+ quiz:[
+  ["Which pair forms a basis for the plane?",["(1, 2) and (2, 4)","(1, 0) and (1, 1)","(3, 3) and (−1, −1)","(0, 0) and (1, 0)"],1,"(1, 0) and (1, 1) are independent and span the plane; the other pairs are dependent."],
+  ["What is the dimension of the space of all vectors with 4 components?",["2","3","4","16"],2,"Four standard basis vectors are needed, so the dimension is 4."],
+ ]},
+{id:"eigenvalues",trail:"linear-algebra",title:"Eigenvalues & Eigenvectors",desc:"Directions a matrix merely stretches, the characteristic equation, and diagonalisation.",mins:10,
+ intro:"Most vectors get turned by a matrix. Eigenvectors are the special directions that only stretch or shrink, by a factor called the eigenvalue. They reveal what a transformation really does.",
+ blocks:[
+  ["The defining equation","An eigenvector v (nonzero) satisfies Av = λv, where λ is its eigenvalue. The matrix [[2, 0], [0, 3]] stretches (1, 0) by 2 and (0, 1) by 3, so those are eigenvectors with eigenvalues 2 and 3.","For A = [[2, 1], [1, 2]]: A(1, 1) = (3, 3) = 3(1, 1), so λ = 3. And A(1, −1) = (1, −1), so λ = 1.","Allowing v = 0. The zero vector satisfies Av = λv for every λ, which tells you nothing — eigenvectors must be nonzero."],
+  ["The characteristic equation","Eigenvalues are the roots of det(A − λI) = 0. For each eigenvalue, solve (A − λI)v = 0 to find its eigenvectors; any nonzero multiple of an eigenvector is also one.","A = [[3, 1], [0, 2]]: det(A − λI) = (3 − λ)(2 − λ) = 0, so the eigenvalues are 3 and 2.","Stopping at the eigenvalues when the question asks for eigenvectors. Each λ still needs its direction found by solving (A − λI)v = 0."],
+  ["Why they matter","With enough independent eigenvectors, a matrix diagonalises: A = PDP⁻¹, making powers easy since Aⁿ = PDⁿP⁻¹. Eigenvalues run the show in vibrations, stability, data analysis, and quantum mechanics.","A diagonal matrix diag(2, 3) to the fourth power is simply diag(16, 81) — each eigenvalue raised to the fourth.","Assuming every matrix diagonalises. Some lack enough independent eigenvectors; those need more careful handling."],
+ ],
+ tip:"Eigen is German for own or characteristic — the matrix’s own special directions. Even the name is telling you these vectors belong to the transformation.",
+ quiz:[
+  ["For A = [[4, 0], [0, −1]], the eigenvector (0, 1) has eigenvalue…",["4","−1","0","1"],1,"A(0, 1) = (0, −1) = −1 × (0, 1), so λ = −1."],
+  ["Eigenvalues of A are found by solving…",["Av = 0","det(A − λI) = 0","det A = λ","A⁻¹ = λI"],1,"The characteristic equation det(A − λI) = 0 gives the eigenvalues."],
+ ]},
+/* ---------- TRAIL 11 ---------- */
+{id:"de-intro",trail:"differential-equations",title:"What Is a Differential Equation?",desc:"Equations for an unknown function and its derivatives, initial conditions, slope fields.",mins:9,
+ intro:"A differential equation relates a function to its derivatives: it describes how something changes, and solving it means finding the function itself. Physics, biology, and economics are written in this language.",
+ blocks:[
+  ["Solutions are functions","The order of an equation is its highest derivative. A solution is a function that satisfies it everywhere — check by differentiating and substituting. y = x² + C solves y′ = 2x for any constant C; y = e³ˣ solves y′ = 3y.","Check y = e³ˣ in y′ = 3y: y′ = 3e³ˣ, and 3y = 3e³ˣ. They agree, so it is a solution.","Expecting a number for an answer. The unknown is a whole function; constants in it are pinned down by extra conditions."],
+  ["General and particular solutions","The general solution carries arbitrary constants — one per order of the equation. An initial condition such as y(0) = 5 selects one particular solution from the family.","y′ = 2x has general solution y = x² + C. With y(0) = 5, C = 5, giving y = x² + 5.","Forgetting the constant, or keeping it after an initial condition was given. The condition exists precisely to determine it."],
+  ["Slope fields and equilibria","A slope field draws a tiny segment with slope y′ at each point; solutions flow along the segments. Where y′ = 0, constant equilibrium solutions sit. For y′ = y(1 − y), equilibria are y = 0 and y = 1, and solutions between them grow toward 1.","At y = 0.5, y′ = 0.5 × 0.5 = 0.25, positive — so a solution starting there is increasing.","Reading a slope field as the solution itself. The segments show direction; a solution is one curve threading through them."],
+ ],
+ tip:"Newton wrote the laws of motion as differential equations, and the planets have been solving them ever since. Rather a successful notation, that.",
+ quiz:[
+  ["What is the order of y′′ + 3y′ = x?",["First","Second","Third","Zero"],1,"The highest derivative is y′′, the second derivative."],
+  ["Which function solves y′ = −y?",["y = eˣ","y = e⁻ˣ","y = −x","y = 1/x"],1,"The derivative of e⁻ˣ is −e⁻ˣ, which equals −y."],
+ ]},
+{id:"separable-equations",trail:"differential-equations",title:"Separable Equations",desc:"Separating variables, integrating both sides, and not losing solutions.",mins:9,
+ intro:"The friendliest differential equations separate: all the y’s on one side, all the x’s on the other, then integrate both sides. A surprising number of real models yield to this.",
+ blocks:[
+  ["Separate, then integrate","For dy/dx = g(x)·h(y), rewrite as dy/h(y) = g(x) dx and integrate both sides. Exponentiate or rearrange to solve for y, remembering the constant of integration.","dy/dx = 2xy gives dy/y = 2x dx, so ln|y| = x² + C and y = Aeˣ² for a constant A.","Integrating one side and forgetting the other, or dropping the constant. Both sides get integrated; the constant is part of the family."],
+  ["Using an initial condition","Find the general solution first, then use the given point to determine the constant. Keep the algebra tidy and check the final function against both the equation and the condition.","dy/dx = y·cos x with y(0) = 2: ln|y| = sin x + C, and y(0) = 2 gives y = 2e^(sin x).","Applying the initial condition before integrating. It constrains the finished solution, constant included."],
+  ["Solutions lost by dividing","Dividing by h(y) assumes h(y) ≠ 0. Constant solutions where h(y) = 0 may be lost in the separation and must be checked separately.","For dy/dx = (y − 1)x, dividing by (y − 1) loses the constant solution y = 1, which does satisfy the equation.","Assuming the separated family is automatically complete. Always ask what you divided by, and whether it could be zero."],
+ ],
+ tip:"Separation is sorting laundry for equations: y’s in one pile, x’s in the other. Once sorted, integration does the washing. Splendidly domestic calculus.",
+ quiz:[
+  ["Solve dy/dx = 4x with y(0) = 1.",["y = 4x + 1","y = 2x² + 1","y = x² + 1","y = 2x²"],1,"Integrating gives y = 2x² + C, and y(0) = 1 fixes C = 1."],
+  ["To separate dy/dx = xy (for y ≠ 0), you rewrite it as…",["dy/y = x dx","y dy = x dx","dy = xy dx","dx/dy = xy"],0,"Divide both sides by y: dy/y = x dx."],
+ ]},
+{id:"first-order-linear",trail:"differential-equations",title:"First-Order Linear Equations & Integrating Factors",desc:"Standard form, the integrating factor trick, and steady states.",mins:10,
+ intro:"First-order linear equations model mixing tanks, cooling, circuits, and loans. One reliable trick — the integrating factor — solves every one of them.",
+ blocks:[
+  ["Standard form","A first-order linear equation can be written y′ + P(x)y = Q(x): y and y′ appear only to the first power, never squared or inside a sine. Divide through by any coefficient of y′ to reach standard form.","x·y′ + 2y = x³ becomes y′ + (2/x)y = x² after dividing by x, so P(x) = 2/x.","Reading P(x) off before reaching standard form. The coefficient of y′ must be 1 before P and Q mean anything."],
+  ["The integrating factor","Multiply by μ(x) = e^(∫P(x) dx). The left side then becomes the derivative of μy, by the product rule in reverse. Integrate, then divide by μ.","y′ + 2y = e⁻ˣ: μ = e²ˣ, so (e²ˣy)′ = eˣ, giving e²ˣy = eˣ + C and y = e⁻ˣ + Ce⁻²ˣ.","Adding a constant when computing μ. Any one integrating factor works; the simplest is best."],
+  ["Steady states","When Q is constant, there is often a constant steady-state solution that other solutions approach. The rest of the general solution is a decaying exponential — the memory of the starting point, fading.","y′ + 3y = 12 has steady state y = 4 and general solution y = 4 + Ce⁻³ˣ. Starting at y(0) = 10 gives y = 4 + 6e⁻³ˣ, settling toward 4.","Reporting only the steady state when an initial condition was given. The transient term Ce⁻³ˣ is part of the answer."],
+ ],
+ tip:"A cup of tea cooling toward room temperature is this equation in a mug. The gap shrinks exponentially — which is why the last few degrees take forever, mind you.",
+ quiz:[
+  ["For y′ − 5y = x, the integrating factor is…",["e⁵ˣ","e⁻⁵ˣ","5x","eˣ"],1,"Here P(x) = −5, so μ = e^(∫−5 dx) = e⁻⁵ˣ."],
+  ["The general solution of y′ + y = 0 is…",["y = Ceˣ","y = Ce⁻ˣ","y = C − x","y = Cx"],1,"Exponential decay: y = Ce⁻ˣ, and indeed y′ = −Ce⁻ˣ = −y."],
+ ]},
+{id:"second-order-de",trail:"differential-equations",title:"Second-Order Equations & Characteristic Roots",desc:"Springs and oscillations, and the three cases of the characteristic equation.",mins:10,
+ intro:"Second-order equations describe anything with inertia and a restoring force: springs, pendulums, circuits. Trying exponential solutions turns them into a quadratic — the characteristic equation.",
+ blocks:[
+  ["The characteristic equation","For ay′′ + by′ + cy = 0, try y = eʳˣ. Substitution gives ar² + br + c = 0. Each root r contributes a solution eʳˣ, and the general solution combines them with two constants.","y′′ − 5y′ + 6y = 0 has characteristic equation r² − 5r + 6 = 0, roots 2 and 3, so y = C₁e²ˣ + C₂e³ˣ.","Guessing polynomial solutions for constant-coefficient equations. Exponentials are the right family — differentiation only scales them."],
+  ["Repeated and complex roots","A repeated root r gives solutions eʳˣ and x·eʳˣ — the extra x is essential. Complex roots α ± βi give e^(αx)(C₁cos βx + C₂sin βx): oscillation, possibly growing or decaying.","y′′ + 9y = 0 has roots ±3i, so y = C₁cos 3x + C₂sin 3x. And y′′ − 4y′ + 4y = 0 gives y = (C₁ + C₂x)e²ˣ.","Writing only C₁eʳˣ for a repeated root. A second-order equation needs two independent solutions; the x factor supplies the second."],
+  ["Initial conditions and forcing","Two conditions — typically position and velocity — determine C₁ and C₂. If the equation has a forcing term, add one particular solution to the general homogeneous solution.","y′′ + y = 0 with y(0) = 1 and y′(0) = 0 gives y = cos x. For y′′ + y = 2, a particular solution is y = 2, so y = 2 + C₁cos x + C₂sin x.","Solving only the homogeneous part when a forcing term is present. The particular solution carries the effect of the forcing."],
+ ],
+ tip:"A guitar string, a car suspension, and a radio tuner are all this equation with different constants. Learn it once, recognise it everywhere. Rather economical.",
+ quiz:[
+  ["The characteristic roots of y′′ − 3y′ + 2y = 0 are…",["−1 and −2","1 and 2","3 and 2","0 and 3"],1,"r² − 3r + 2 = (r − 1)(r − 2), so the roots are 1 and 2."],
+  ["The general solution of y′′ + 16y = 0 is…",["C₁e⁴ˣ + C₂e⁻⁴ˣ","C₁cos 4x + C₂sin 4x","C₁cos 16x + C₂sin 16x","(C₁ + C₂x)e⁴ˣ"],1,"Roots are ±4i, giving oscillation at frequency 4: cos 4x and sin 4x."],
+ ]},
+{id:"modelling-growth",trail:"differential-equations",title:"Modelling Growth, Decay & Logistic Change",desc:"Exponential models, half-life, carrying capacity, and reading the parameters.",mins:9,
+ intro:"The most-used differential equations are models: populations, radioactive decay, cooling, epidemics. The art is in translating a story into an equation — and knowing what the model leaves out.",
+ blocks:[
+  ["Exponential growth and decay","y′ = ky says the rate is proportional to the current amount. The solution is y = y₀eᵏᵗ: growth when k > 0, decay when k < 0. The constant k is a relative rate, per unit time.","A population of 100 growing at k = 0.03 per year reaches 100e^(0.3) ≈ 135 after 10 years.","Treating k as an amount added each year. It is a proportion: 0.03 means roughly 3% per year, compounding continuously."],
+  ["Half-life and cooling","Decay is often described by half-life: the time to halve, whatever the starting amount. Newton’s cooling says temperature approaches its surroundings at a rate proportional to the gap.","80 grams with a half-life of 5 years: after 15 years, three halvings leave 80/8 = 10 grams.","Assuming half-life means half the original is gone after two half-lives. After two, a quarter remains — each halving acts on what is left."],
+  ["Logistic growth","With a carrying capacity K, growth slows as the population nears K: y′ = ry(1 − y/K). Equilibria sit at 0 and K, and growth is fastest at y = K/2.","With r = 0.2, K = 1000, and y = 100: y′ = 0.2 × 100 × 0.9 = 18 per unit time.","Reading K as the maximum growth rate. K is the population the environment can sustain; the fastest growth happens halfway there."],
+ ],
+ tip:"Every model is a map, not the territory. Exponential growth is splendid until the food runs out — which is precisely what the logistic term is for.",
+ quiz:[
+  ["A quantity satisfies y′ = −0.1y with y(0) = 50. Its solution is…",["y = 50 − 0.1t","y = 50e⁻⁰·¹ᵗ","y = 50e⁰·¹ᵗ","y = 0.1e⁵⁰ᵗ"],1,"Decay from 50 at relative rate 0.1: y = 50e⁻⁰·¹ᵗ."],
+  ["In the logistic model y′ = ry(1 − y/K), a population starting below K approaches…",["0","K/2","K","Infinity"],2,"Growth is positive below K and fades as y nears K, so the population settles at K."],
+ ]},
+/* ---------- TRAIL 12 ---------- */
+{id:"conditional-bayes",trail:"college-stats",title:"Conditional Probability & Bayes’ Theorem",desc:"Updating beliefs with evidence, independence, and the base-rate trap.",mins:10,
+ intro:"College probability begins when evidence arrives: given that this happened, how likely is that now? Conditional probability and Bayes’ theorem are the machinery for updating beliefs honestly.",
+ blocks:[
+  ["Conditional probability","P(A | B), read the probability of A given B, is P(A and B) ÷ P(B). Conditioning shrinks the world to outcomes where B happened, then asks what fraction of those also have A.","In a class where 60% study maths, 40% study physics, and 25% study both: given a physics student, the chance they study maths is 0.25 ÷ 0.40 = 62.5%.","Confusing P(A | B) with P(B | A). The probability of rain given clouds is not the probability of clouds given rain."],
+  ["Independence","Events are independent when knowing one tells you nothing about the other: P(A and B) = P(A)·P(B), and P(A | B) = P(A). Separate coin tosses are independent; drawing cards without replacement is not.","Two fair coin tosses: P(both heads) = ½ × ½ = ¼, and the first toss does not change the second.","Assuming independence because events feel unrelated. It is a precise claim about probabilities — check whether one outcome changes the other’s chances."],
+  ["Bayes’ theorem and base rates","Bayes’ theorem reverses a conditional: P(A | B) = P(B | A)·P(A) ÷ P(B). Rare conditions stay unlikely even after a positive test, because false positives from the healthy majority can outnumber true positives.","A condition affects 1% of people. A test catches 90% of cases but false-alarms on 5% of healthy people. After a positive result, the chance of truly having it is 0.009 ÷ 0.0585 ≈ 15% — not 90%.","Reading a test’s accuracy as the probability that a positive result is correct. The base rate — how common the condition is — cannot be ignored."],
+ ],
+ tip:"Detectives, doctors, and spam filters all run Bayes’ theorem, whether they call it that or not. Evidence updates belief; it rarely replaces it outright.",
+ quiz:[
+  ["If P(A) = 0.5 and P(B | A) = 0.4, what is P(A and B)?",["0.9","0.2","0.8","0.1"],1,"P(A and B) = P(A)·P(B | A) = 0.5 × 0.4 = 0.2."],
+  ["Events A and B are independent with P(A) = 0.3 and P(B) = 0.2. P(A and B) is…",["0.5","0.06","0.1","0.25"],1,"For independent events, multiply: 0.3 × 0.2 = 0.06."],
+ ]},
+{id:"random-variables",trail:"college-stats",title:"Random Variables, Expectation & Variance",desc:"Distributions, long-run averages, and measuring spread.",mins:10,
+ intro:"A random variable turns outcomes into numbers — heads counted, pounds won, minutes waited. Its distribution lists the possible values and their probabilities; expectation and variance summarise centre and spread.",
+ blocks:[
+  ["Distributions","A discrete random variable takes countable values, each with a probability, and the probabilities sum to 1. The distribution is the full description; everything else is a summary of it.","Let X be the number of heads in two coin tosses. X takes values 0, 1, 2 with probabilities ¼, ½, ¼.","Forgetting that probabilities must sum to 1. If yours sum to 0.9, a value is missing; if to 1.1, one is double-counted."],
+  ["Expected value","E(X) = sum of each value times its probability. It is the long-run average over many repetitions — not necessarily a value that can occur on any single trial.","For heads in two tosses: E(X) = 0×¼ + 1×½ + 2×¼ = 1. A game paying £10 with probability 0.2 and nothing otherwise has expected payout £2.","Expecting the expected value to be the most likely outcome, or even a possible one. A fair die has expectation 3.5, which no roll produces."],
+  ["Variance and standard deviation","Variance averages the squared distance from the mean: Var(X) = E[(X − μ)²]. Standard deviation is its square root, back in the original units, and measures typical spread.","A variable equally likely to be 0 or 10 has mean 5, variance 25, and standard deviation 5.","Reporting variance as though it were in the original units. Variance is in squared units — take the square root for a spread you can picture."],
+ ],
+ tip:"Casinos live on expected value: every game is priced so the long-run average favours the house. The short run is where hope lives, mind you.",
+ quiz:[
+  ["X is 0 with probability 0.75 and 4 with probability 0.25. E(X) is…",["2","1","4","0.25"],1,"E(X) = 0×0.75 + 4×0.25 = 1."],
+  ["If Var(X) = 36, the standard deviation of X is…",["18","6","36","1296"],1,"Standard deviation is the square root of variance: √36 = 6."],
+ ]},
+{id:"distributions",trail:"college-stats",title:"Binomial & Normal Distributions",desc:"Repeated trials, the bell curve, z-scores, and the empirical rule.",mins:10,
+ intro:"Two distributions do most of the work in statistics. The binomial counts successes in repeated trials; the normal distribution — the bell curve — models measurements and, remarkably, averages.",
+ blocks:[
+  ["The binomial distribution","With n independent trials, each succeeding with probability p, the number of successes X satisfies P(X = k) = C(n, k)·pᵏ(1 − p)ⁿ⁻ᵏ. Its mean is np and its variance is np(1 − p).","Exactly 2 heads in 3 tosses: C(3, 2) × (½)³ = 3/8. The mean number of heads is 3 × ½ = 1.5.","Using the binomial when trials influence each other or p changes. Independence and a constant p are the entry requirements."],
+  ["The normal distribution","A normal distribution is a symmetric bell curve fixed by its mean μ and standard deviation σ. Probabilities are areas under the curve, so the probability of any single exact value is zero. About 68%, 95%, and 99.7% of values lie within 1, 2, and 3 standard deviations of the mean.","Heights with μ = 170 cm and σ = 10 cm: about 95% of people fall between 150 cm and 190 cm.","Assuming every bell-shaped dataset is normal, or that all data is bell-shaped. Incomes, for instance, are famously lopsided."],
+  ["Z-scores","A z-score standardises a value: z = (x − μ) ÷ σ, counting standard deviations from the mean. It lets you compare across scales and read probabilities from the standard normal curve.","Scores with μ = 100 and σ = 15: a score of 130 has z = 2, around the 98th percentile; 85 has z = −1, around the 16th.","Treating a z-score as a probability. z = 2 is a position; the probability comes from the area under the curve beyond it."],
+ ],
+ tip:"The bell curve appears wherever many small influences add up — measurement errors, heights, averages. Nature’s favourite shape, and now you know its parameters.",
+ quiz:[
+  ["A binomial count with n = 20 trials and p = 0.3 has mean…",["3","6","14","20"],1,"Mean = np = 20 × 0.3 = 6."],
+  ["A value x = 70 comes from a distribution with μ = 50 and σ = 10. Its z-score is…",["20","0.5","2","7"],2,"z = (70 − 50) ÷ 10 = 2."],
+ ]},
+{id:"sampling-confidence",trail:"college-stats",title:"Sampling Distributions & Confidence Intervals",desc:"Why sample means vary, the central limit theorem, and honest intervals.",mins:10,
+ intro:"Statistics reasons from a sample to a population. The bridge is the sampling distribution: how a sample mean would vary across many samples. Confidence intervals turn that variation into a range of plausible values.",
+ blocks:[
+  ["Standard error","Sample means cluster around the population mean μ with standard deviation σ ÷ √n, called the standard error. Bigger samples mean steadier means — but with square-root returns.","With σ = 20: a sample of 25 has standard error 4, while a sample of 100 has standard error 2. Quadrupling n only halves the error.","Expecting double the sample to halve the error. The square root is unforgiving: four times the data for half the standard error."],
+  ["The central limit theorem","For large samples, the sample mean is approximately normally distributed, whatever the shape of the population — provided observations are independent with finite variance. This is why normal calculations apply so widely.","Even for lopsided incomes, the mean income of a large random sample follows an approximate bell curve around the true mean.","Believing the data itself becomes normal. The theorem is about the distribution of the mean, not of individual values."],
+  ["Confidence intervals","An approximate 95% confidence interval is estimate ± 1.96 × standard error. The method captures the true value in about 95% of repeated samples; any single interval either contains it or does not.","A sample mean of 50 with standard error 2 gives 50 ± 3.92, roughly 46.1 to 53.9.","Saying there is a 95% probability the true value lies in this particular interval. The 95% describes the method’s long-run success rate."],
+ ],
+ tip:"Every opinion poll margin of error is a confidence interval wearing a suit. Now you can read one properly — including what it does not claim.",
+ quiz:[
+  ["A population has σ = 12. The standard error of the mean for n = 36 is…",["12","6","2","0.33"],2,"Standard error = σ ÷ √n = 12 ÷ 6 = 2."],
+  ["Increasing the sample size, all else equal, makes a confidence interval…",["Wider","Narrower","Unchanged","Invalid"],1,"Larger n shrinks the standard error, so the interval narrows."],
+ ]},
+{id:"hypothesis-tests",trail:"college-stats",title:"Hypothesis Tests & P-Values",desc:"Null and alternative hypotheses, significance, errors, and effect size.",mins:10,
+ intro:"A hypothesis test asks whether data are surprising under a sceptical starting assumption. Used carefully, it disciplines claims; used carelessly, it manufactures them. Here is the careful version.",
+ blocks:[
+  ["Null and alternative hypotheses","The null hypothesis H₀ is the status quo — no effect, no difference, a fair coin. The alternative Hₐ is the claim being investigated. Both are stated before looking at the data, along with a significance level such as 0.05.","Testing a coin: H₀ says p = 0.5; a two-sided alternative says p ≠ 0.5.","Choosing the hypotheses after seeing the results. That is painting the target around the arrow — the test’s guarantees evaporate."],
+  ["P-values","The p-value is the probability of data at least as extreme as what was observed, if H₀ were true. Small p means the data would be surprising under H₀; below the significance level, we reject H₀.","A p-value of 0.03 at significance level 0.05: reject H₀. The result would occur by chance only about 3% of the time if H₀ held.","Reading the p-value as the probability that H₀ is true. It is a probability about the data given H₀, not about H₀ given the data — Bayes’ theorem territory, that."],
+  ["Errors and effect size","Rejecting a true H₀ is a Type I error; failing to reject a false H₀ is Type II. Larger samples reduce Type II errors. And significance is not importance: with huge samples, trivial effects test significant, so report the effect size and a confidence interval alongside.","A drug improving recovery by 0.1 days might be statistically significant yet clinically beside the point.","Treating fail to reject as proof that H₀ is true. Absence of evidence is not evidence of absence — the sample may simply be too small."],
+ ],
+ tip:"Think of H₀ as innocent until proven guilty, and the p-value as how awkward the evidence is for the defence. The analogy is imperfect, but it keeps the logic straight.",
+ quiz:[
+  ["A test gives p = 0.01 with significance level 0.05. You should…",["Accept H₀ as proven","Reject H₀","Collect no more data ever","Report p as the probability H₀ is true"],1,"p = 0.01 is below 0.05, so the data are sufficiently surprising under H₀ to reject it."],
+  ["A Type I error is…",["Failing to reject a false H₀","Rejecting a true H₀","Using too large a sample","Computing the p-value incorrectly"],1,"Type I: rejecting H₀ when it is actually true — a false alarm."],
+ ]}
+];
+
+var SYMBOLS = [
+ {mark:"+", name:"plus", rule:"Add: combine amounts. Also marks positive numbers when emphasis helps.", good:"7 + 5 = 12", bad:"Watch out: +5 and 5 are the same number — the sign is just being explicit."},
+ {mark:"−", name:"minus", rule:"Subtract, or mark a negative number. The same symbol does both jobs; context tells you which.", good:"12 − 5 = 7, and −5 is five below zero", bad:"Watch out: 5 − (−3) = 8. Subtracting a negative adds."},
+ {mark:"×", name:"times", rule:"Multiply: equal groups. Later written as · or nothing at all, as in 3x.", good:"6 × 7 = 42", bad:"Watch out: × is not the letter x, though algebra blurs them — hence 3x instead of 3 × x."},
+ {mark:"÷", name:"divide", rule:"Split into equal shares or groups. Also written with a fraction bar: 12/4.", good:"12 ÷ 4 = 3", bad:"Watch out: dividing by zero is undefined — there is no answer, however hard you ask."},
+ {mark:"=", name:"equals", rule:"Both sides have the same value. It is a balance, not a “here comes the answer” arrow.", good:"3 + 4 = 5 + 2", bad:"Watch out: writing 3 + 4 = 7 + 2 = 9 chains two statements; keep one equals per claim."},
+ {mark:"≠", name:"not equal", rule:"The two sides differ. Used to exclude values, as in x ≠ 0.", good:"7 ≠ 8", bad:"Watch out: ≠ says nothing about which side is bigger — only that they differ."},
+ {mark:"<", name:"less than", rule:"The open side faces the bigger number; the point faces the smaller. 3 < 7 reads “3 is less than 7”.", good:"−2 < 1", bad:"Watch out: −8 < −3. Further left on the number line is smaller, even with bigger digits."},
+ {mark:">", name:"greater than", rule:"Mirror of less than: 7 > 3. With a line beneath, ≥ means greater than or equal to.", good:"x ≥ 5 allows 5 itself", bad:"Watch out: > excludes the endpoint; ≥ includes it. On number lines: open circle versus filled."},
+ {mark:"√", name:"square root", rule:"The number that squares to give the value inside. √49 = 7 because 7² = 49.", good:"√81 = 9", bad:"Watch out: √(9 + 16) = √25 = 5, not 3 + 4. Roots do not split over addition."},
+ {mark:"π", name:"pi", rule:"Circumference ÷ diameter for any circle, about 3.14159. Irrational: its decimal never ends or repeats.", good:"Circle radius 1: circumference 2π", bad:"Watch out: π is not 22/7 exactly — that is a handy approximation, close but not equal."},
+ {mark:"%", name:"percent", rule:"Per hundred. 25% = 25/100 = ¼ = 0.25. Always ask: percent of what?", good:"10% of 80 = 8", bad:"Watch out: a rise from 40 to 50 is +25%, but falling back is −20%. The base changes."},
+ {mark:"θ", name:"theta", rule:"The Greek letter theta, the traditional name for an unknown angle in trigonometry.", good:"sin θ = opposite ÷ hypotenuse", bad:"Watch out: θ is just a label, like x for numbers. Nothing mystical about it."},
+ {mark:"∞", name:"infinity", rule:"Without bound — a direction of travel, not a number. Limits use it to mean “grows beyond any size”.", good:"As x → ∞, 1/x → 0", bad:"Watch out: ∞ − ∞ is not zero; it is undefined. Infinity refuses ordinary arithmetic."},
+ {mark:"∑", name:"sigma sum", rule:"Add up a sequence of terms. The Greek capital sigma means “sum of everything described below it”.", good:"∑ of 1, 2, 3, 4 = 10", bad:"Watch out: check the starting and ending values written around the symbol."},
+ {mark:"∫", name:"integral", rule:"Accumulation: area under a curve, total change from a rate. An elongated S, for sum.", good:"∫ from 0 to 3 of 2x dx = 9", bad:"Watch out: indefinite integrals need +C; definite ones give a number."},
+ {mark:"f(x)", name:"function", rule:"Read “f of x”: the output of function f when the input is x. Not f times x.", good:"If f(x) = 2x + 1, then f(3) = 7", bad:"Watch out: f⁻¹ is the inverse function, not 1/f."},
+ {mark:"∂", name:"partial derivative", rule:"Differentiate with respect to one variable while holding the others fixed. ∂f/∂x is the rate of change of f in the x-direction.", good:"If f(x, y) = x²y, then ∂f/∂x = 2xy", bad:"Watch out: ∂ is not the ordinary d. It signals that other variables are being held still."},
+ {mark:"∇", name:"gradient", rule:"The vector of partial derivatives, ∇f = (∂f/∂x, ∂f/∂y). It points in the direction of steepest ascent.", good:"For f(x, y) = x² + y² at (3, 4), ∇f = (6, 8)", bad:"Watch out: ∇f is a vector, not a number — direction and rate together."},
+ {mark:"λ", name:"lambda", rule:"The Greek letter lambda. In linear algebra it names an eigenvalue; in optimisation, a Lagrange multiplier.", good:"Av = λv says v is stretched by the factor λ", bad:"Watch out: λ is just a label for a number, like x. Context says which job it is doing."},
+ {mark:"μ / σ", name:"mean & spread", rule:"Mu is a population mean; sigma is a population standard deviation, the typical distance from that mean.", good:"μ = 100, σ = 15: a value of 130 is two sigmas above the mean", bad:"Watch out: σ is not variance. Variance is σ², in squared units."},
+ {mark:"P(A|B)", name:"given that", rule:"Read “the probability of A given B”. The vertical bar means we already know B happened.", good:"P(rain | clouds) is usually higher than P(rain)", bad:"Watch out: P(A | B) and P(B | A) are different quantities. Bayes’ theorem connects them."}
+];
+
+var GLOSSARY = [
+ ["Acute angle","An angle smaller than 90°."],
+ ["Algebra","Maths with letters standing in for numbers, so patterns can be stated generally."],
+ ["Angle","A measure of turn, usually in degrees or radians."],
+ ["Area","The amount of surface inside a shape, in square units."],
+ ["Average","A representative value: mean, median, or mode. Always ask which."],
+ ["Basis","A set of vectors that is linearly independent and spans its space; coordinates in a basis are unique."],
+ ["Bayes’ theorem","Reverses a conditional probability: P(A | B) = P(B | A)·P(A) ÷ P(B). The base rate P(A) matters."],
+ ["Coefficient","The number multiplying a variable: in 7x, the coefficient is 7."],
+ ["Common denominator","A shared denominator that lets fractions be added or compared."],
+ ["Composite number","A whole number with factors besides 1 and itself, like 12."],
+ ["Congruent","Same size and shape, possibly moved or flipped."],
+ ["Cosine","In a right triangle, adjacent ÷ hypotenuse; on the unit circle, the x-coordinate."],
+ ["Denominator","The bottom of a fraction: how many equal pieces the whole was cut into."],
+ ["Derivative","Instantaneous rate of change; slope of a curve at a point."],
+ ["Determinant","A number measuring how a matrix scales area or volume; zero means the matrix cannot be inverted."],
+ ["Differential equation","An equation relating a function to its derivatives; its solutions are functions."],
+ ["Diameter","A straight line through a circle’s centre, edge to edge; twice the radius."],
+ ["Domain","The set of allowed inputs to a function."],
+ ["Eigenvalue","The factor λ by which a matrix stretches an eigenvector: Av = λv."],
+ ["Equation","A statement that two expressions are equal, with an equals sign."],
+ ["Exponent","The small raised number counting repeated multiplication: x³ is x·x·x."],
+ ["Factor","A number that divides another exactly. Factors of 12 include 3 and 4."],
+ ["Fraction","A part of a whole, or a division: ¾ means 3 ÷ 4."],
+ ["Function","A rule giving exactly one output for each input."],
+ ["Gradient / slope","Steepness of a line: rise ÷ run. The m in y = mx + b."],
+ ["Hypotenuse","The longest side of a right triangle, opposite the right angle."],
+ ["Hypothesis test","A procedure for judging whether data are surprising under a null hypothesis; summarised by a p-value."],
+ ["Inequality","A comparison using <, >, ≤, or ≥ instead of equals."],
+ ["Integer","A whole number: …, −2, −1, 0, 1, 2, …"],
+ ["Integral","Accumulation: area under a curve, or total change from a rate."],
+ ["Irrational number","A number whose decimal never ends or repeats, like π or √2."],
+ ["Limit","The value a function approaches as its input approaches some point."],
+ ["Matrix","A rectangular array of numbers representing a linear transformation or a system of equations."],
+ ["Mean","Add all values, divide by how many there are."],
+ ["Median","The middle value of ordered data."],
+ ["Mode","The most frequently occurring value."],
+ ["Multiple","What you get multiplying a number by whole numbers: multiples of 6 are 6, 12, 18…"],
+ ["Numerator","The top of a fraction: how many pieces you have."],
+ ["Obtuse angle","An angle between 90° and 180°."],
+ ["Partial derivative","Rate of change with respect to one variable while the others are held fixed, written ∂f/∂x."],
+ ["Percent","Per hundred: 25% is 25 out of every 100."],
+ ["Perimeter","The distance around a shape."],
+ ["Pi (π)","Circumference ÷ diameter for any circle, about 3.14159."],
+ ["Polynomial","A sum of terms with whole-number powers, like 3x² − 5x + 2."],
+ ["Prime number","A number with exactly two factors: 1 and itself. 2, 3, 5, 7…"],
+ ["Probability","Likelihood from 0 (impossible) to 1 (certain)."],
+ ["P-value","The probability of data at least as extreme as observed, if the null hypothesis were true."],
+ ["Quadratic","An equation or function with x² as its highest power."],
+ ["Radius","Centre to edge of a circle; half the diameter."],
+ ["Range","Outputs a function actually produces; also biggest minus smallest in data."],
+ ["Random variable","A quantity whose value depends on chance, described by its distribution of values and probabilities."],
+ ["Ratio","A comparison of two quantities, like 3:2."],
+ ["Reciprocal","One divided by the number: the reciprocal of 4 is ¼. Flipping a fraction."],
+ ["Sine","In a right triangle, opposite ÷ hypotenuse; on the unit circle, the y-coordinate."],
+ ["Standard deviation","Typical distance of values from their mean; the square root of the variance."],
+ ["Tangent","In a right triangle, opposite ÷ adjacent. Also a line touching a curve at one point."],
+ ["Variable","A letter standing for a number that can change or is unknown."],
+ ["Vector","A quantity with size and direction, drawn as an arrow."],
+ ["Vector field","An assignment of a vector to every point, like wind arrows on a weather map."],
+ ["Volume","Space inside a solid, in cubic units."]
+];
+
+var OWL_TIPS = [
+ "Right then — a favourite of mine: 9 times anything has digits adding to 9. 9 × 7 = 63, and 6 + 3 = 9. Rather tidy.",
+ "Mind you, estimating first is not cheating. A rough answer before the exact one catches most slips before they settle in.",
+ "Half of a half is a quarter, and half of that an eighth. Fractions are just fair sharing, written down.",
+ "If a word problem mentions “of” — half of 20, 10% of £50 — it is multiplication in disguise. Spot it and the problem softens.",
+ "Check equations by putting your answer back in. Thirty seconds, and you will catch nearly every error. Splendid value.",
+ "A 16-inch pizza beats two 12-inch pizzas on area. Squares grow faster than you think — order accordingly.",
+ "sin²θ + cos²θ = 1 is Pythagoras in a smart coat. The old facts keep reappearing in new clothes.",
+ "Take your time with it. Maths is not a race and there is no bell about to ring. The next lesson will keep.",
+ "Every expert was once a beginner who refused to give up. You are doing splendid work just by being here.",
+ "When stuck, try a smaller, friendlier version of the problem. Patterns show themselves at small sizes first.",
+ "Matrix multiplication is socks and shoes: order matters. Rotate then stretch is not stretch then rotate, mind you.",
+ "A positive test for a rare condition is often a false alarm. Base rates first, conclusions second — Bayes insists upon it."
+];
+
+/* ============================================================
+   APP
+   ============================================================ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+var doneSet = {};
+var currentId = LESSONS[0].id;
+var activeTrail = "all";
+var tipIndex = 0;
+
+var MINI_OWL = '<svg viewBox="0 0 240 250" aria-hidden="true" style="width:54px;height:auto;display:block">'
+ + '<path d="M52 58 L38 18 L78 36 Z" fill="#3d5a76"/><path d="M188 58 L202 18 L162 36 Z" fill="#3d5a76"/>'
+ + '<ellipse cx="120" cy="138" rx="82" ry="96" fill="#5b7f9e"/>'
+ + '<ellipse cx="120" cy="168" rx="50" ry="58" fill="#eef3f6"/>'
+ + '<circle cx="88" cy="92" r="34" fill="#f4f8fa"/><circle cx="152" cy="92" r="34" fill="#f4f8fa"/>'
+ + '<circle cx="88" cy="92" r="13" fill="#1d2c3a"/><circle cx="152" cy="92" r="13" fill="#1d2c3a"/>'
+ + '<circle cx="93" cy="87" r="4.5" fill="#fff"/><circle cx="157" cy="87" r="4.5" fill="#fff"/>'
+ + '<circle cx="88" cy="92" r="30" fill="none" stroke="#16324a" stroke-width="6"/>'
+ + '<circle cx="152" cy="92" r="30" fill="none" stroke="#16324a" stroke-width="6"/>'
+ + '<path d="M108 116 Q120 108 132 116 Q126 132 120 134 Q114 132 108 116 Z" fill="#d9821e"/>'
+ + '<path d="M120 148 L92 134 L92 162 Z M120 148 L148 134 L148 162 Z" fill="#14665a"/>'
+ + '<circle cx="120" cy="148" r="8" fill="#0d4f45"/>'
+ + '<g transform="rotate(8 120 44)"><path d="M120 8 L196 40 L120 72 L44 40 Z" fill="#16324a"/>'
+ + '<path d="M88 54 L88 82 Q120 98 152 82 L152 54 L120 70 Z" fill="#24425e"/>'
+ + '<path d="M44 40 L44 78" stroke="#d9821e" stroke-width="6" stroke-linecap="round"/>'
+ + '<circle cx="44" cy="84" r="8" fill="#d9821e"/></g></svg>';
+
+/* ----- symbols at a glance ----- */
+function renderMarks(){
+  var html = "";
+  SYMBOLS.forEach(function(m,i){
+    html += '<button type="button" class="mark-btn" data-mark="'+i+'" aria-pressed="'+(i===8)+'">'
+      + esc(m.mark) + '<small>'+esc(m.name)+'</small></button>';
+  });
+  $("marks").innerHTML = html;
+  $("marks").querySelectorAll(".mark-btn").forEach(function(b){
+    b.addEventListener("click",function(){ selectMark(parseInt(b.getAttribute("data-mark"),10)); });
+  });
+  selectMark(8);
+}
+function selectMark(i){
+  var m = SYMBOLS[i];
+  $("marks").querySelectorAll(".mark-btn").forEach(function(b,j){
+    b.setAttribute("aria-pressed", j===i ? "true" : "false");
+  });
+  $("mark-detail").innerHTML =
+    '<h3>'+esc(m.mark)+' &nbsp;'+esc(m.name)+'</h3>'
+    + '<p class="rule">'+esc(m.rule)+'</p>'
+    + '<div class="example"><span class="lbl">In action</span>'+esc(m.good)+'</div>'
+    + '<div class="example no"><span class="lbl">Watch out</span>'+esc(m.bad)+'</div>';
+}
+
+/* ----- library ----- */
+function renderChips(){
+  var html = '<button type="button" class="chip" data-trail="all" aria-pressed="'+(activeTrail==="all")+'">All trails</button>';
+  TRAILS.forEach(function(t){
+    var short = t.name.split("· ")[1] || t.name;
+    html += '<button type="button" class="chip" data-trail="'+t.id+'" aria-pressed="'+(activeTrail===t.id)+'">'+esc(short)+'</button>';
+  });
+  $("chips").innerHTML = html;
+  $("chips").querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      activeTrail = c.getAttribute("data-trail");
+      renderChips(); renderLibrary();
+    });
+  });
+}
+function lessonMatches(l,q){
+  if(activeTrail!=="all" && l.trail!==activeTrail) return false;
+  if(!q) return true;
+  var hay = (l.title+" "+l.desc+" "+l.intro).toLowerCase();
+  return hay.indexOf(q)!==-1;
+}
+function renderLibrary(){
+  var q = $("search").value.trim().toLowerCase();
+  var html = "", shown = 0;
+  TRAILS.forEach(function(t){
+    var visible = LESSONS.filter(function(l){ return l.trail===t.id && lessonMatches(l,q); });
+    if(!visible.length) return;
+    html += '<div class="trail-group"><h3>'+esc(t.name)+'</h3><p>'+esc(t.blurb)+'</p><div class="lesson-grid">';
+    visible.forEach(function(l){
+      shown++;
+      var idx = LESSONS.indexOf(l)+1;
+      html += '<button type="button" class="lesson-card'+(doneSet[l.id]?" done":"")+'" data-lesson="'+l.id+'">'
+        + '<span class="num">Lesson '+idx+'</span>'
+        + '<span class="ttl">'+esc(l.title)+'</span>'
+        + '<span class="desc">'+esc(l.desc)+'</span>'
+        + '<span class="meta"><span>About '+l.mins+' minutes</span><span class="done-badge">Finished ✓</span></span>'
+        + '</button>';
+    });
+    html += '</div></div>';
+  });
+  if(!shown){
+    html = '<div class="empty-note">No lessons match that search yet. Try “fractions”, “slope”, or “integral” — or clear the search to see the whole path.</div>';
+  }
+  $("library-list").innerHTML = html;
+  $("library-list").querySelectorAll(".lesson-card").forEach(function(c){
+    c.addEventListener("click",function(){ openLesson(c.getAttribute("data-lesson"), true); });
+  });
+}
+
+/* ----- quiz builder ----- */
+function quizHTML(quiz){
+  var html = "";
+  quiz.forEach(function(item,qi){
+    html += '<div class="q" data-q="'+qi+'"><p class="qtext">'+(qi+1)+'. '+esc(item[0])+'</p><div class="opts">';
+    item[1].forEach(function(opt,oi){
+      html += '<button type="button" class="opt" data-q="'+qi+'" data-o="'+oi+'">'+esc(opt)+'</button>';
+    });
+    html += '</div><div class="why" role="status"></div></div>';
+  });
+  return html;
+}
+function wireQuiz(container, quiz, opts){
+  var correct = {}, answered = {};
+  container.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var qi = parseInt(btn.getAttribute("data-q"),10);
+      var oi = parseInt(btn.getAttribute("data-o"),10);
+      if(opts.lockOnAnswer && answered[qi]) return;
+      if(correct[qi]) return;
+      var item = quiz[qi];
+      var qEl = btn.closest(".q");
+      var why = qEl.querySelector(".why");
+      answered[qi] = true;
+      if(oi === item[2]){
+        correct[qi] = true;
+        btn.classList.add("right"); btn.classList.remove("wrong");
+        why.className = "why show ok";
+        why.innerHTML = "<b>That’s it.</b> " + esc(item[3]);
+      } else {
+        btn.classList.add("wrong");
+        if(opts.lockOnAnswer){
+          qEl.querySelectorAll(".opt").forEach(function(b){
+            if(parseInt(b.getAttribute("data-o"),10)===item[2]) b.classList.add("right");
+          });
+        }
+        why.className = "why show no";
+        why.innerHTML = "<b>Not quite" + (opts.lockOnAnswer ? "." : " — try again.") + "</b> " + esc(item[3]);
+      }
+      var nCorrect = Object.keys(correct).length;
+      var nAnswered = Object.keys(answered).length;
+      if(opts.onProgress) opts.onProgress(nCorrect, nAnswered, quiz.length);
+    });
+  });
+}
+
+/* ----- reader ----- */
+function openLesson(id, scroll){
+  var l = null, idx = -1;
+  LESSONS.forEach(function(x,i){ if(x.id===id){ l=x; idx=i; } });
+  if(!l) return;
+  currentId = id;
+  var trail = TRAILS.filter(function(t){return t.id===l.trail;})[0];
+  var html = '<p class="kicker">'+esc(trail.name)+' · Lesson '+(idx+1)+' of '+LESSONS.length+' · About '+l.mins+' minutes</p>'
+    + '<h2>'+esc(l.title)+'</h2>'
+    + '<p class="intro">'+esc(l.intro)+'</p>';
+  l.blocks.forEach(function(b){
+    html += '<div class="learn-block"><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p>';
+    if(b[2]) html += '<div class="example"><span class="lbl">Worked example</span>'+esc(b[2])+'</div>';
+    if(b[3]) html += '<div class="example no"><span class="lbl">Watch out</span>'+esc(b[3])+'</div>';
+    html += '</div>';
+  });
+  html += '<div class="tip"><div class="mini-owl">'+MINI_OWL+'</div><div><b>Tally’s tip</b>'+esc(l.tip)+'</div></div>';
+  html += '<div class="quiz"><h3>Try it yourself</h3><p class="sub">Answer both questions to finish this lesson. Wrong answers just explain themselves — have another go.</p>'
+    + quizHTML(l.quiz) + '</div>';
+  html += '<div class="reader-nav">';
+  if(idx>0) html += '<button type="button" class="btn ghost" id="prev-lesson">← '+esc(LESSONS[idx-1].title)+'</button>';
+  html += '<span class="spacer"></span>';
+  if(idx<LESSONS.length-1) html += '<button type="button" class="btn" id="next-lesson">'+esc(LESSONS[idx+1].title)+' →</button>';
+  else html += '<span class="btn ghost" aria-disabled="true">End of the path — splendid work.</span>';
+  html += '</div>';
+  $("reader").innerHTML = html;
+  wireQuiz($("reader"), l.quiz, {lockOnAnswer:false, onProgress:function(nCorrect,nAnswered,total){
+    if(nCorrect===total && !doneSet[l.id]){
+      doneSet[l.id] = true;
+      updateProgress(); renderLibrary();
+      sayTip("Lesson finished, and finished well. That is “"+l.title+"” tucked safely under your wing.");
+    }
+  }});
+  var prev = $("prev-lesson"), next = $("next-lesson");
+  if(prev) prev.addEventListener("click",function(){ openLesson(LESSONS[idx-1].id,true); });
+  if(next) next.addEventListener("click",function(){ openLesson(LESSONS[idx+1].id,true); });
+  if(scroll) $("reader").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ----- progress ----- */
+function updateProgress(){
+  var done = Object.keys(doneSet).length;
+  $("done-count").textContent = done;
+  $("total-count").textContent = LESSONS.length;
+  var pct = LESSONS.length ? Math.round(done/LESSONS.length*100) : 0;
+  $("progress-fill").style.width = pct+"%";
+  $("progress-bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ----- owl tips ----- */
+function sayTip(text){ $("speech-text").textContent = text; }
+$("owl-btn").addEventListener("click",function(){
+  sayTip(OWL_TIPS[tipIndex % OWL_TIPS.length]);
+  tipIndex++;
+});
+
+/* ----- arena ----- */
+function renderArenaOptions(){
+  var html = '<option value="all">The whole path</option>';
+  TRAILS.forEach(function(t){ html += '<option value="'+t.id+'">'+esc(t.name)+'</option>'; });
+  $("arena-trail").innerHTML = html;
+}
+function startArena(){
+  var choice = $("arena-trail").value;
+  var pool = [];
+  LESSONS.forEach(function(l){
+    if(choice!=="all" && l.trail!==choice) return;
+    l.quiz.forEach(function(q){ pool.push(q); });
+  });
+  for(var i=pool.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = pool[i]; pool[i]=pool[j]; pool[j]=tmp;
+  }
+  var round = pool.slice(0,10);
+  $("arena-body").innerHTML = '<p class="arena-score" id="arena-score">Answered 0 of '+round.length+'</p>'
+    + '<div class="quiz" style="border-top:0;padding-top:8px">' + quizHTML(round) + '</div>';
+  wireQuiz($("arena-body"), round, {lockOnAnswer:true, onProgress:function(nCorrect,nAnswered,total){
+    var scoreEl = $("arena-score");
+    if(scoreEl) scoreEl.textContent = "Answered " + nAnswered + " of " + total + " · " + nCorrect + " correct";
+    if(nAnswered===total){
+      var msg = nCorrect===total ? "A perfect round. Tally is beaming under his mortarboard."
+        : nCorrect>=7 ? "Splendid work — that is a strong round by any measure."
+        : nCorrect>=4 ? "A fine effort. The explanations under each question are where the learning lives."
+        : "Every mathematician started exactly here. Read the explanations and run another round — it will climb.";
+      var div = document.createElement("div");
+      div.innerHTML = '<p class="arena-score">'+esc(msg)+'</p>'
+        + '<div class="arena-controls"><select id="arena-trail" aria-label="Choose which trail to practise"></select>'
+        + '<button class="btn" type="button" id="arena-again">Another round of 10</button></div>';
+      $("arena-body").appendChild(div);
+      renderArenaOptions();
+      $("arena-trail").value = choice;
+      $("arena-again").addEventListener("click", startArena);
+    }
+  }});
+}
+$("arena-start").addEventListener("click", startArena);
+
+/* ----- number gym ----- */
+var gymOp = "+", gymLevel = "gentle", gymAnswer = null, gymText = "";
+var GYM_OPS = [["+","Add +"],["−","Subtract −"],["×","Multiply ×"],["÷","Divide ÷"]];
+var GYM_LEVELS = [["gentle","Gentle"],["stretchy","Stretchy"],["spicy","Spicy"]];
+function randInt(lo,hi){ return lo + Math.floor(Math.random()*(hi-lo+1)); }
+function renderGymChips(){
+  $("gym-ops").innerHTML = GYM_OPS.map(function(o){
+    return '<button type="button" class="chip" data-op="'+o[0]+'" aria-pressed="'+(gymOp===o[0])+'">'+o[1]+'</button>';
+  }).join("");
+  $("gym-ops").querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){ gymOp = c.getAttribute("data-op"); renderGymChips(); newSum(); });
+  });
+  $("gym-levels").innerHTML = GYM_LEVELS.map(function(o){
+    return '<button type="button" class="chip" data-level="'+o[0]+'" aria-pressed="'+(gymLevel===o[0])+'">'+o[1]+'</button>';
+  }).join("");
+  $("gym-levels").querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){ gymLevel = c.getAttribute("data-level"); renderGymChips(); newSum(); });
+  });
+}
+function newSum(){
+  var a, b;
+  if(gymOp==="+"){
+    if(gymLevel==="gentle"){ a=randInt(3,49); b=randInt(3,49); }
+    else if(gymLevel==="stretchy"){ a=randInt(47,499); b=randInt(38,399); }
+    else { a=randInt(386,4999); b=randInt(297,3999); }
+    gymAnswer = a+b;
+  } else if(gymOp==="−"){
+    if(gymLevel==="gentle"){ a=randInt(12,89); b=randInt(3,a-2); }
+    else if(gymLevel==="stretchy"){ a=randInt(120,899); b=randInt(47,a-20); }
+    else { a=randInt(120,899); b=randInt(150,999); }
+    gymAnswer = a-b;
+  } else if(gymOp==="×"){
+    if(gymLevel==="gentle"){ a=randInt(3,9); b=randInt(3,9); }
+    else if(gymLevel==="stretchy"){ a=randInt(6,19); b=randInt(3,9); }
+    else { a=randInt(13,49); b=randInt(6,19); }
+    gymAnswer = a*b;
+  } else {
+    var q;
+    if(gymLevel==="gentle"){ b=randInt(2,9); q=randInt(2,9); }
+    else if(gymLevel==="stretchy"){ b=randInt(3,12); q=randInt(6,19); }
+    else { b=randInt(6,19); q=randInt(13,49); }
+    a = b*q;
+    gymAnswer = q;
+  }
+  gymText = a + " " + gymOp + " " + b;
+  $("gym-q").textContent = gymText + " =";
+  $("gym-input").value = "";
+  $("gym-feedback").textContent = "";
+}
+function checkSum(){
+  var raw = $("gym-input").value.trim().replace(/,/g,"");
+  if(raw===""){ $("gym-feedback").textContent = "Have a go first — any answer is a fine starting point."; return; }
+  var val = Number(raw);
+  if(isNaN(val)){ $("gym-feedback").textContent = "That does not look like a number. Try digits, perhaps with a minus sign."; return; }
+  if(val === gymAnswer){
+    $("gym-feedback").textContent = "That’s it — " + gymText + " = " + gymAnswer + ". Splendid. Fancy another?";
+  } else {
+    $("gym-feedback").textContent = "Not quite. Have another look, or tap New sum and come back to this sort later.";
+  }
+}
+$("gym-check").addEventListener("click", checkSum);
+$("gym-new").addEventListener("click", newSum);
+$("gym-input").addEventListener("keydown", function(e){ if(e.key==="Enter") checkSum(); });
+
+/* ----- glossary ----- */
+function renderGlossary(){
+  var q = $("gloss-search").value.trim().toLowerCase();
+  var items = GLOSSARY.filter(function(g){
+    return !q || (g[0]+" "+g[1]).toLowerCase().indexOf(q)!==-1;
+  });
+  $("glossary-list").innerHTML = items.length ? items.map(function(g){
+    return '<div class="gloss"><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd></div>';
+  }).join("") : '<div class="empty-note">No glossary words match that search yet.</div>';
+}
+$("gloss-search").addEventListener("input", renderGlossary);
+
+/* ----- next unfinished ----- */
+$("next-lesson-btn").addEventListener("click",function(){
+  var next = null;
+  for(var i=0;i<LESSONS.length;i++){ if(!doneSet[LESSONS[i].id]){ next=LESSONS[i]; break; } }
+  if(next) openLesson(next.id,true);
+  else sayTip("Every lesson finished. Right then, that is a splendid day’s work — run the practice arena and show off a little.");
+});
+$("search").addEventListener("input", renderLibrary);
+
+/* ----- init ----- */
+renderMarks();
+renderChips();
+renderLibrary();
+renderArenaOptions();
+renderGymChips();
+newSum();
+renderGlossary();
+openLesson(LESSONS[0].id,false);
+updateProgress();
+</script>
+</body>
+</html>
